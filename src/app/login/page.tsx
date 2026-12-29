@@ -101,27 +101,25 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-8">
-      <video
-        src="/assets/1.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="fixed inset-0 -z-10 h-full w-full object-cover"
+      {/* 与全站一致的纯黑深空微晕背景（StarfieldCanvas 已由 RootLayout 挂载） */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(60%_50%_at_50%_40%,rgba(232,197,137,0.08)_0%,rgba(0,0,0,0)_72%)]"
       />
+
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-[410px] rounded-[24px] border border-[#8ab4ff]/25 bg-[#101621]/95 px-8 py-9 shadow-[0_18px_48px_rgba(0,0,0,0.62)] backdrop-blur-md"
+        transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-[400px] rounded-[24px] border border-white/12 bg-[#0d0d10]/92 px-8 py-9 backdrop-blur-md"
       >
-        <div className="mb-3 flex justify-center">
-          <img src="/assets/2.webp" alt="未知象限" width={54} height={54} className="h-[54px] w-[54px] object-contain" />
+        <div className="mb-3.5 flex justify-center">
+          <img src="/assets/2.webp" alt="未知象限" width={50} height={50} className="h-[50px] w-[50px] object-contain" />
         </div>
-        <h1 className="mb-1 text-center text-2xl font-bold text-[#f5f7fb]">
+        <h1 className="mb-1 text-center text-2xl font-semibold text-[#f5f5f7]">
           {view === "login" ? "未知象限" : view === "register" ? "注册账号" : "重置密码"}
         </h1>
-        <p className="mb-5 text-center text-xs text-[#98a6be]">仰望深空，对话智能 · 登录同步收藏与互动</p>
+        <p className="mb-6 text-center text-xs text-[#9a9aa3]">仰望深空，对话智能 · 登录同步收藏与互动</p>
 
         {error && (
           <div className="mb-4 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3 py-2 text-center text-xs text-rose-300">
@@ -129,7 +127,7 @@ export default function LoginPage() {
           </div>
         )}
         {success && (
-          <div className="mb-4 rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-3 py-2 text-center text-xs text-emerald-300">
+          <div className="mb-4 rounded-xl border border-[#34d399]/35 bg-[#34d399]/12 px-3 py-2 text-center text-xs text-[#34d399]">
             {success}
           </div>
         )}
@@ -141,29 +139,29 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="电子邮件地址"
-              className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white outline-none focus:border-[#8ab4ff]"
+              className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50"
             />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="密码"
-              className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white outline-none focus:border-[#8ab4ff]"
+              className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50"
             />
             <button
               type="submit"
               disabled={busy}
-              className="cursor-pointer rounded-full bg-[#f5f7fb] py-2.5 text-sm font-bold text-[#070a0f] hover:bg-white disabled:opacity-60"
+              className="cursor-pointer rounded-full bg-[#e8c589] py-2.5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-[#f3d7a5] disabled:opacity-60"
             >
               {busy ? "登录中…" : "登录"}
             </button>
 
-            <div className="my-1 text-center text-xs text-[#8696b0]">其他登录方式</div>
+            <div className="my-1 text-center text-xs text-[#787882]">其他登录方式</div>
             <div className="flex justify-center gap-3">
               <button
                 type="button"
                 onClick={() => void handleOAuth("google")}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/15"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-white/[0.04] hover:border-[#e8c589]/35 hover:bg-white/10"
                 title="Google 登录"
               >
                 <img src="/assets/google.png" alt="Google" className="h-5 w-5" />
@@ -171,23 +169,23 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => void handleOAuth("github")}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/15"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/14 bg-white/[0.04] hover:border-[#e8c589]/35 hover:bg-white/10"
                 title="GitHub 登录"
               >
                 <img src="/assets/github.png" alt="GitHub" className="h-5 w-5 brightness-125 invert" />
               </button>
             </div>
 
-            <div className="mt-2 flex flex-col items-center gap-2 text-xs text-[#98a6be]">
+            <div className="mt-2 flex flex-col items-center gap-2 text-xs text-[#9a9aa3]">
               <div className="flex gap-4">
-                <button type="button" onClick={() => setView("register")} className="cursor-pointer text-[#8ab4ff] hover:underline">
+                <button type="button" onClick={() => setView("register")} className="cursor-pointer text-[#e8c589] hover:underline">
                   注册新账号
                 </button>
-                <button type="button" onClick={() => setView("forgot")} className="cursor-pointer text-[#8ab4ff] hover:underline">
+                <button type="button" onClick={() => setView("forgot")} className="cursor-pointer text-[#e8c589] hover:underline">
                   忘记密码？
                 </button>
               </div>
-              <Link href="/" className="mt-1 text-[13px] text-[#8ab4ff] no-underline hover:underline">
+              <Link href="/" className="mt-1 text-[13px] text-[#d2d2d7] no-underline hover:text-[#e8c589]">
                 暂不登录，直接浏览展厅 →
               </Link>
             </div>
@@ -196,13 +194,13 @@ export default function LoginPage() {
 
         {view === "register" && (
           <form onSubmit={handleRegister} className="flex flex-col gap-3.5">
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="注册邮箱" className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white" />
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="设置密码（至少 6 位）" className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white" />
-            <input type="password" value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} placeholder="确认密码" className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white" />
-            <button type="submit" disabled={busy} className="cursor-pointer rounded-full bg-[#f5f7fb] py-2.5 text-sm font-bold text-[#070a0f]">
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="注册邮箱" className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50" />
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="设置密码（至少 6 位）" className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50" />
+            <input type="password" value={confirmPwd} onChange={(e) => setConfirmPwd(e.target.value)} placeholder="确认密码" className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50" />
+            <button type="submit" disabled={busy} className="cursor-pointer rounded-full bg-[#e8c589] py-2.5 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5]">
               {busy ? "注册中…" : "立即注册"}
             </button>
-            <button type="button" onClick={() => setView("login")} className="cursor-pointer text-xs text-[#8ab4ff] hover:underline">
+            <button type="button" onClick={() => setView("login")} className="cursor-pointer text-xs text-[#e8c589] hover:underline">
               返回登录
             </button>
           </form>
@@ -210,11 +208,11 @@ export default function LoginPage() {
 
         {view === "forgot" && (
           <form onSubmit={handleForgot} className="flex flex-col gap-3.5">
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="请输入注册邮箱" className="rounded-xl border border-[#8ab4ff]/22 bg-[#090d14] px-4 py-2.5 text-sm text-white" />
-            <button type="submit" disabled={busy} className="cursor-pointer rounded-full bg-[#f5f7fb] py-2.5 text-sm font-bold text-[#070a0f]">
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="请输入注册邮箱" className="rounded-xl border border-white/14 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none placeholder:text-[#787882] focus:border-[#e8c589]/50" />
+            <button type="submit" disabled={busy} className="cursor-pointer rounded-full bg-[#e8c589] py-2.5 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5]">
               发送重置邮件
             </button>
-            <button type="button" onClick={() => setView("login")} className="cursor-pointer text-xs text-[#8ab4ff] hover:underline">
+            <button type="button" onClick={() => setView("login")} className="cursor-pointer text-xs text-[#e8c589] hover:underline">
               返回登录
             </button>
           </form>

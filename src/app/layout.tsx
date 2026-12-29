@@ -6,6 +6,7 @@ import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { TopNav } from "@/components/layout/TopNav";
 import { FavoritesDrawer } from "@/components/layout/FavoritesDrawer";
 import { LightboxModal } from "@/components/layout/LightboxModal";
+import { AboutModal } from "@/components/layout/AboutModal";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteFooter />
           <FavoritesDrawer />
           <LightboxModal />
+          <AboutModal />
         </AppProvider>
       </body>
     </html>

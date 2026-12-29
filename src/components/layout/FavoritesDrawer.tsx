@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -47,8 +48,8 @@ function SortableFavRow({
       data-fav-item-id={item.id}
       className={`flex items-center gap-3 rounded-xl border p-2.5 transition-colors ${
         isDragging
-          ? "border-[#8ab4ff] bg-[#1a2436] shadow-[0_14px_32px_rgba(0,0,0,0.58)]"
-          : "border-white/[0.09] bg-[#151c29]"
+          ? "border-[#e8c589]/50 bg-[#1a1a1f] shadow-[0_14px_32px_rgba(0,0,0,0.65)]"
+          : "border-white/[0.08] bg-[#141418]"
       }`}
     >
       <button
@@ -57,7 +58,7 @@ function SortableFavRow({
         title="按住拖拽排序 / 空格 + 方向键排序"
         {...attributes}
         {...listeners}
-        className="flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-[#8696b0] select-none hover:bg-[#8ab4ff]/12 hover:text-[#f5f7fb] active:cursor-grabbing"
+        className="flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-[#787882] select-none hover:bg-white/[0.06] hover:text-[#f5f5f7] active:cursor-grabbing"
       >
         <GripVertical className="h-4 w-4" />
       </button>
@@ -65,14 +66,14 @@ function SortableFavRow({
       <img
         src={item.img || "/assets/2.webp"}
         alt=""
-        className={`h-11 w-11 shrink-0 rounded-lg bg-[#0b0f17] ${
+        className={`h-11 w-11 shrink-0 rounded-lg bg-[#09090b] ${
           item.isIcon ? "object-contain p-1.5" : "object-cover"
         }`}
       />
 
       <div className="min-w-0 flex-1">
-        <strong className="block truncate text-sm text-[#f5f7fb]">{item.title}</strong>
-        <span className="block truncate text-xs text-[#98a6be]">{item.subtitle || item.type}</span>
+        <strong className="block truncate text-sm text-[#f5f5f7]">{item.title}</strong>
+        <span className="block truncate text-xs text-[#9a9aa3]">{item.subtitle || item.type}</span>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
@@ -80,7 +81,7 @@ function SortableFavRow({
           <Link
             href={item.href}
             onClick={onClose}
-            className="rounded-full border border-[#8ab4ff]/25 px-2.5 py-1 text-xs font-bold text-[#d8e0ee] no-underline hover:bg-[#8ab4ff]/15"
+            className="rounded-full border border-white/14 px-2.5 py-1 text-xs font-medium text-[#d2d2d7] no-underline hover:bg-white/10"
           >
             查看
           </Link>
@@ -88,7 +89,7 @@ function SortableFavRow({
         <button
           type="button"
           onClick={() => onRemove(item.id)}
-          className="cursor-pointer rounded-full border border-[#f6c453]/40 bg-[#f6c453]/12 px-2.5 py-1 text-xs font-bold text-[#f6c453] hover:bg-[#f6c453]/22"
+          className="cursor-pointer rounded-full border border-[#e8c589]/35 bg-[#e8c589]/10 px-2.5 py-1 text-xs font-medium text-[#e8c589] hover:bg-[#e8c589]/20"
         >
           移除
         </button>
@@ -98,10 +99,19 @@ function SortableFavRow({
 }
 
 /**
- * 原装 @dnd-kit/core + @dnd-kit/sortable 收藏夹拖拽排序抽屉
+ * 原装 @dnd-kit/core + @dnd-kit/sortable 收藏夹拖拽排序抽屉（支持 Esc 关闭）
  */
 export function FavoritesDrawer() {
   const { favorites, drawerOpen, setDrawerOpen, reorderFavorites, removeFavorite, clearFavorites, user } = useApp();
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerOpen, setDrawerOpen]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -127,21 +137,21 @@ export function FavoritesDrawer() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => setDrawerOpen(false)}
-          className="fixed inset-0 z-[150] flex items-center justify-center bg-[#04060b]/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
         >
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="favDialogTitle"
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[82vh] w-full max-w-[600px] flex-col overflow-hidden rounded-[20px] border border-[#8ab4ff]/25 bg-[#0e141f] shadow-[0_24px_68px_rgba(0,0,0,0.68)]"
+            className="flex max-h-[82vh] w-full max-w-[600px] flex-col overflow-hidden rounded-[22px] border border-white/12 bg-[#0d0d10]"
           >
-            <div className="flex items-center justify-between border-b border-[#8ab4ff]/15 bg-[#101621] px-5 py-4">
-              <h3 id="favDialogTitle" className="text-[18px] font-bold text-[#f5f7fb]">
+            <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#101014] px-5 py-4">
+              <h3 id="favDialogTitle" className="text-[17px] font-semibold text-[#f5f5f7]">
                 我的收藏夹
               </h3>
               <div className="flex items-center gap-2">
@@ -149,7 +159,7 @@ export function FavoritesDrawer() {
                   <button
                     type="button"
                     onClick={() => void clearFavorites()}
-                    className="cursor-pointer rounded-full border border-[#8ab4ff]/25 px-3 py-1 text-xs font-bold text-[#d8e0ee] hover:bg-[#8ab4ff]/15"
+                    className="cursor-pointer rounded-full border border-white/14 px-3 py-1 text-xs font-medium text-[#d2d2d7] hover:bg-white/10"
                   >
                     清空
                   </button>
@@ -158,7 +168,7 @@ export function FavoritesDrawer() {
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="关闭收藏夹"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#070a0f]/75 text-[#f5f7fb] hover:bg-white/15"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f5f5f7] hover:bg-white/12"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -167,12 +177,12 @@ export function FavoritesDrawer() {
 
             <div className="flex flex-col gap-3 overflow-y-auto p-5">
               {!user && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#58a6ff]/30 bg-[#58a6ff]/10 px-3.5 py-2.5 text-xs text-[#d8e0ee]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e8c589]/25 bg-[#e8c589]/[0.07] px-3.5 py-2.5 text-xs text-[#f3d7a5]">
                   <span>当前收藏仅保存在本设备；登录账号后可跨设备同步。</span>
                   <Link
                     href="/login"
                     onClick={() => setDrawerOpen(false)}
-                    className="rounded-full bg-[#f5f7fb] px-3 py-1 text-xs font-bold text-[#070a0f] no-underline hover:bg-white"
+                    className="rounded-full bg-[#e8c589] px-3 py-1 text-xs font-semibold text-[#09090b] no-underline hover:bg-[#f3d7a5]"
                   >
                     登录 / 注册
                   </Link>
@@ -180,13 +190,13 @@ export function FavoritesDrawer() {
               )}
 
               {favorites.length >= 2 && (
-                <div className="rounded-lg border border-dashed border-[#8ab4ff]/20 bg-[#8ab4ff]/[0.05] px-3 py-1.5 text-xs text-[#8696b0]">
+                <div className="rounded-lg border border-dashed border-white/12 bg-white/[0.02] px-3 py-1.5 text-xs text-[#787882]">
                   按住左侧 ⋮⋮ 把手可拖拽调整顺序，也支持键盘空格键 + 方向键排序。
                 </div>
               )}
 
               {favorites.length === 0 ? (
-                <div className="py-10 text-center text-sm text-[#8696b0]">
+                <div className="py-10 text-center text-sm text-[#787882]">
                   还没有收藏内容。点击任意 AI 卡片、科学影像或 NASA 实时影像上的「收藏」即可保存到这里。
                 </div>
               ) : (

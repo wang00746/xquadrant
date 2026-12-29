@@ -23,6 +23,8 @@ interface AppContextValue {
   likedKeys: Set<string>;
   drawerOpen: boolean;
   setDrawerOpen: (open: boolean) => void;
+  aboutOpen: boolean;
+  setAboutOpen: (open: boolean) => void;
   toggleFavorite: (item: Omit<FavoriteItem, "position">) => Promise<void>;
   reorderFavorites: (orderedIds: string[]) => Promise<void>;
   removeFavorite: (id: string) => Promise<void>;
@@ -43,6 +45,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
   const [likedKeys, setLikedKeys] = useState<Set<string>>(new Set());
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<LightboxState>({ items: [], index: 0, open: false });
 
@@ -258,6 +261,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           likedKeys,
           drawerOpen,
           setDrawerOpen,
+          aboutOpen,
+          setAboutOpen,
           toggleFavorite,
           reorderFavorites,
           removeFavorite,
@@ -276,7 +281,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-[200] -translate-x-1/2 rounded-full border border-[#8ab4ff]/35 bg-[#101621]/95 px-5 py-2 text-xs font-bold text-[#f5f7fb] shadow-[0_12px_30px_rgba(0,0,0,0.55)] backdrop-blur-md"
+            className="fixed bottom-6 left-1/2 z-[220] -translate-x-1/2 whitespace-nowrap rounded-full border border-[#e8c589]/35 bg-[#121215]/95 px-5 py-2 text-xs font-semibold text-[#f5f5f7] shadow-[0_12px_32px_rgba(0,0,0,0.65)] backdrop-blur-md"
           >
             {toast}
           </div>

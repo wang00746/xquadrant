@@ -61,10 +61,10 @@ export function AnimatedCopyButton({
       whileTap={{ scale: 0.94 }}
       onClick={handleCopy}
       aria-label={copied ? "已复制到剪贴板" : label}
-      className={`inline-flex min-h-[26px] cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${
+      className={`inline-flex min-h-[26px] cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
         copied
-          ? "border-[#2dd4bf]/45 bg-[#2dd4bf]/15 text-[#2dd4bf]"
-          : "border-white/15 bg-white/[0.05] text-[#98a6be] hover:border-[#8ab4ff]/40 hover:bg-[#8ab4ff]/15 hover:text-[#f5f7fb]"
+          ? "border-[#e8c589]/45 bg-[#e8c589]/14 text-[#e8c589]"
+          : "border-white/12 bg-white/[0.04] text-[#9a9aa3] hover:border-[#e8c589]/35 hover:bg-[#e8c589]/10 hover:text-[#f5f5f7]"
       } ${className}`}
     >
       <span className="relative h-3.5 w-3.5">

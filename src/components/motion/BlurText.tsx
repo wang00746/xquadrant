@@ -21,17 +21,17 @@ export function BlurText({ text, className = "" }: BlurTextProps) {
         if (/^\s+$/.test(seg)) {
           return <span key={i}>{seg}</span>;
         }
-        const delay = Math.min(idx * 0.032, 0.42);
+        const delay = Math.min(idx * 0.014, 0.14);
         idx++;
         return (
           <motion.span
             key={i}
             aria-hidden="true"
             className="inline-block whitespace-pre"
-            initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
+            initial={{ opacity: 0.25, filter: "blur(3px)", y: 6 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             transition={{
-              duration: 0.52,
+              duration: 0.3,
               delay,
               ease: [0.16, 1, 0.3, 1],
             }}

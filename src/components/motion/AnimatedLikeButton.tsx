@@ -21,10 +21,10 @@ export function AnimatedLikeButton({ liked, count, onToggle, className = "" }: A
       whileTap={{ scale: 0.9 }}
       onClick={onToggle}
       aria-pressed={liked}
-      className={`inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${
+      className={`inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
         liked
           ? "border-rose-400/45 bg-rose-500/15 text-rose-300"
-          : "border-white/14 bg-white/[0.05] text-[#98a6be] hover:border-rose-400/35 hover:bg-rose-500/10 hover:text-rose-200"
+          : "border-white/12 bg-white/[0.04] text-[#9a9aa3] hover:border-rose-400/35 hover:bg-rose-500/10 hover:text-rose-200"
       } ${className}`}
     >
       <motion.span

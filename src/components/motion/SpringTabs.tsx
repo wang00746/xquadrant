@@ -39,15 +39,15 @@ export function SpringTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.key)}
-            className={`relative z-10 cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-bold transition-colors active:scale-95 ${
-              active ? "text-[#070a0f]" : "text-[#98a6be] hover:text-[#f5f7fb]"
+            className={`relative z-10 cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors active:scale-95 ${
+              active ? "text-[#09090b]" : "text-[#9a9aa3] hover:text-[#f5f5f7]"
             }`}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
-                transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                className="absolute inset-0 -z-10 rounded-full bg-[#f5f7fb] shadow-[0_2px_10px_rgba(88,166,255,0.22),inset_0_1px_0_rgba(255,255,255,0.85)]"
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                className="absolute inset-0 -z-10 rounded-full bg-[#f5f5f7]"
               />
             )}
             {opt.label}

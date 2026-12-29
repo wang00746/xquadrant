@@ -59,11 +59,11 @@ export function StarfieldCanvas() {
         speed: Math.random() * 0.012 + 0.004,
         phase: Math.random() * Math.PI * 2,
         tint:
-          Math.random() > 0.72
-            ? "160, 215, 255"
-            : Math.random() > 0.88
-              ? "125, 235, 220"
-              : "226, 234, 248",
+          Math.random() > 0.92
+            ? "170, 205, 255"
+            : Math.random() > 0.78
+              ? "232, 197, 137"
+              : "240, 240, 245",
       }));
     };
 
@@ -97,8 +97,8 @@ export function StarfieldCanvas() {
         for (let i = meteors.length - 1; i >= 0; i--) {
           const m = meteors[i];
           const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * (m.vy / m.vx));
-          grad.addColorStop(0, `rgba(180, 224, 255, ${(m.life * 0.72).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(180, 224, 255, 0)");
+          grad.addColorStop(0, `rgba(245, 232, 205, ${(m.life * 0.72).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(245, 232, 205, 0)");
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.2;
           ctx.beginPath();

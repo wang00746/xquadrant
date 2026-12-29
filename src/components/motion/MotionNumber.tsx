@@ -15,7 +15,7 @@ interface MotionNumberProps {
  */
 export function MotionNumber({ value, format, prefix, suffix, className = "" }: MotionNumberProps) {
   return (
-    <span className={`inline-flex items-baseline tabular-nums ${className}`}>
+    <span className={`inline-flex items-baseline overflow-hidden leading-none tabular-nums ${className}`}>
       <NumberFlow
         value={value}
         format={format}

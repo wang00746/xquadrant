@@ -224,11 +224,11 @@ export function AdminClient() {
     return (
       <main className="mx-auto flex max-w-[460px] flex-col px-5 py-16">
         <div className="uq-panel p-8">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#8ab4ff]/25 bg-[#58a6ff]/12 text-[#8ab4ff]">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e8c589]/25 bg-[#e8c589]/10 text-[#e8c589]">
             <Lock className="h-5 w-5" />
           </div>
-          <BlurText text="管理后台解锁" className="mb-2 text-2xl font-bold text-[#f5f7fb]" />
-          <p className="mb-5 text-[13.5px] leading-6 text-[#98a6be]">
+          <BlurText text="管理后台解锁" className="mb-2 text-2xl font-semibold text-[#f5f5f7]" />
+          <p className="mb-5 text-[13.5px] leading-6 text-[#9a9aa3]">
             仅限站点管理员访问，请输入管理员口令以管理内容与审核留言。
           </p>
           <form onSubmit={handleLogin} className="flex flex-col gap-3">
@@ -238,12 +238,12 @@ export function AdminClient() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="输入管理员口令"
-              className="rounded-xl border border-[#8ab4ff]/25 bg-[#090d14] px-4 py-2.5 text-sm text-[#f5f7fb] outline-none focus:border-[#8ab4ff]"
+              className="rounded-xl border border-white/15 bg-[#070709] px-4 py-2.5 text-sm text-[#f5f5f7] outline-none focus:border-[#e8c589]/50"
             />
             {loginError && <p className="text-xs text-rose-400">{loginError}</p>}
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-[#f5f7fb] px-5 py-2.5 text-sm font-bold text-[#070a0f] hover:bg-white"
+              className="cursor-pointer rounded-full bg-[#e8c589] px-5 py-2.5 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5]"
             >
               解锁进入后台
             </button>
@@ -255,19 +255,19 @@ export function AdminClient() {
 
   return (
     <main className="mx-auto w-full max-w-[1080px] px-5 py-7">
-      <section className="uq-panel mb-6 bg-gradient-to-br from-[#10192a]/92 to-[#0e131e]/92 px-7 py-7 sm:px-8">
+      <section className="uq-panel mb-6 px-7 py-7 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/[0.09] px-3 py-1 font-mono text-xs text-[#2dd4bf]">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#e8c589]/25 bg-[#e8c589]/[0.08] px-3 py-1 font-mono text-xs text-[#e8c589]">
               <ShieldCheck className="h-3.5 w-3.5" />
               ADMIN CMS · DYNAMIC STORAGE
             </div>
-            <BlurText text="动态内容管理后台" className="text-[28px] font-bold text-[#f5f7fb]" />
+            <BlurText text="动态内容管理后台" className="text-[28px] font-semibold text-[#f5f5f7]" />
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-bold text-[#d8e0ee] hover:bg-white/10"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#d2d2d7] hover:bg-white/10"
           >
             <LogOut className="h-3.5 w-3.5" />
             退出管理
@@ -275,31 +275,31 @@ export function AdminClient() {
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1.1fr]">
-          <div className="rounded-xl border border-white/[0.08] bg-[#070a0f]/55 p-3.5">
-            <span className="flex items-center gap-1.5 text-xs text-[#8696b0]">
-              <Database className="h-3.5 w-3.5 text-[#2dd4bf]" />
+          <div className="rounded-xl border border-white/[0.08] bg-[#070709] p-3.5">
+            <span className="flex items-center gap-1.5 text-xs text-[#787882]">
+              <Database className="h-3.5 w-3.5 text-[#34d399]" />
               当前存储引擎
             </span>
-            <strong className="mt-1 block font-mono text-sm text-[#2dd4bf]">
+            <strong className="mt-1 block font-mono text-sm text-[#34d399]">
               {status.mode === "supabase" ? "SUPABASE CLOUD" : "LOCAL SERVER DB"}
             </strong>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-[#070a0f]/55 p-3.5">
-            <span className="text-xs text-[#8696b0]">AI 托管代理</span>
-            <strong className="mt-1 block font-mono text-sm text-[#f5f7fb]">
-              {status.aiProxyConfigured ? "LIVE (已配环境变量)" : "DEMO + 可选 BYOK"}
+          <div className="rounded-xl border border-white/[0.08] bg-[#070709] p-3.5">
+            <span className="text-xs text-[#787882]">AI 托管代理</span>
+            <strong className="mt-1 block font-mono text-sm text-[#f5f5f7]">
+              {status.aiProxyConfigured ? "LIVE (已配环境变量)" : "用户自备 API Key（BYOK）"}
             </strong>
           </div>
-          <div className="rounded-xl border border-white/[0.08] bg-[#070a0f]/55 p-3.5">
-            <span className="text-xs text-[#8696b0]">数据条目统计</span>
-            <strong className="mt-1 block whitespace-nowrap font-mono text-[13px] text-[#8ab4ff]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#070709] p-3.5">
+            <span className="text-xs text-[#787882]">数据条目统计</span>
+            <strong className="mt-1 block whitespace-nowrap font-mono text-[13px] text-[#e8c589]">
               {models.length} 模型 · {science.length} 影像 · {chronicle.length} 节点
             </strong>
           </div>
-          <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#070a0f]/55 p-3.5">
+          <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#070709] p-3.5">
             <div>
-              <span className="block text-xs text-[#8696b0]">云端建表 SQL</span>
-              <strong className="block text-xs text-[#d8e0ee]">schema.sql</strong>
+              <span className="block text-xs text-[#787882]">云端建表 SQL</span>
+              <strong className="block text-xs text-[#d2d2d7]">schema.sql</strong>
             </div>
             <AnimatedCopyButton text={schemaSql} label="复制 SQL" copiedLabel="已复制 SQL" />
           </div>
@@ -313,21 +313,21 @@ export function AdminClient() {
 
         {tab === "models" && (
           <div>
-            <form onSubmit={addModel} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-[#8ab4ff]/16 bg-[#151c29] p-4 sm:grid-cols-2">
-              <input value={newModelName} onChange={(e) => setNewModelName(e.target.value)} placeholder="模型名称（必填）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input value={newModelVendor} onChange={(e) => setNewModelVendor(e.target.value)} placeholder="研发厂商（必填）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input value={newModelUrl} onChange={(e) => setNewModelUrl(e.target.value)} placeholder="官网 URL（可选）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input value={newModelDesc} onChange={(e) => setNewModelDesc(e.target.value)} placeholder="简短介绍" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <button type="submit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#f5f7fb] px-4 py-2 text-sm font-bold text-[#070a0f] sm:col-span-2">
+            <form onSubmit={addModel} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#121215] p-4 sm:grid-cols-2">
+              <input value={newModelName} onChange={(e) => setNewModelName(e.target.value)} placeholder="模型名称（必填）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input value={newModelVendor} onChange={(e) => setNewModelVendor(e.target.value)} placeholder="研发厂商（必填）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input value={newModelUrl} onChange={(e) => setNewModelUrl(e.target.value)} placeholder="官网 URL（可选）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input value={newModelDesc} onChange={(e) => setNewModelDesc(e.target.value)} placeholder="简短介绍" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <button type="submit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#e8c589] px-4 py-2 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5] sm:col-span-2">
                 <Plus className="h-4 w-4" /> 新增 AI 模型
               </button>
             </form>
             <div className="flex flex-col gap-2">
               {models.map((m) => (
-                <div key={m.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#151c29] px-4 py-3">
+                <div key={m.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#121215] px-4 py-3">
                   <div className="min-w-0">
-                    <strong className="text-sm text-[#f5f7fb]">{m.name}</strong>
-                    <span className="ml-2 text-xs text-[#8696b0]">{m.vendor} · 赞 {m.likesCount}</span>
+                    <strong className="text-sm text-[#f5f5f7]">{m.name}</strong>
+                    <span className="ml-2 text-xs text-[#787882]">{m.vendor} · 赞 {m.likesCount}</span>
                   </div>
                   <button type="button" onClick={() => void deleteEntity("models", m.id)} className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">
                     <Trash2 className="h-3 w-3" /> 删除
@@ -340,26 +340,26 @@ export function AdminClient() {
 
         {tab === "science" && (
           <div>
-            <form onSubmit={addScience} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-[#8ab4ff]/16 bg-[#151c29] p-4 sm:grid-cols-2">
-              <input value={newSciTitle} onChange={(e) => setNewSciTitle(e.target.value)} placeholder="影像标题（必填）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input value={newSciTag} onChange={(e) => setNewSciTag(e.target.value)} placeholder="标签" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <select value={newSciCat} onChange={(e) => setNewSciCat(e.target.value as "space" | "experiment" | "compute")} className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white">
+            <form onSubmit={addScience} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#121215] p-4 sm:grid-cols-2">
+              <input value={newSciTitle} onChange={(e) => setNewSciTitle(e.target.value)} placeholder="影像标题（必填）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input value={newSciTag} onChange={(e) => setNewSciTag(e.target.value)} placeholder="标签" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <select value={newSciCat} onChange={(e) => setNewSciCat(e.target.value as "space" | "experiment" | "compute")} className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white">
                 <option value="space">航天探索</option>
                 <option value="experiment">空间实验</option>
                 <option value="compute">前沿算力</option>
               </select>
-              <input value={newSciSrc} onChange={(e) => setNewSciSrc(e.target.value)} placeholder="图片路径" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input value={newSciSummary} onChange={(e) => setNewSciSummary(e.target.value)} placeholder="简介" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white sm:col-span-2" />
-              <button type="submit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#f5f7fb] px-4 py-2 text-sm font-bold text-[#070a0f] sm:col-span-2">
+              <input value={newSciSrc} onChange={(e) => setNewSciSrc(e.target.value)} placeholder="图片路径" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input value={newSciSummary} onChange={(e) => setNewSciSummary(e.target.value)} placeholder="简介" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white sm:col-span-2" />
+              <button type="submit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#e8c589] px-4 py-2 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5] sm:col-span-2">
                 <Plus className="h-4 w-4" /> 新增科学影像
               </button>
             </form>
             <div className="flex flex-col gap-2">
               {science.map((s) => (
-                <div key={s.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#151c29] px-4 py-3">
+                <div key={s.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#121215] px-4 py-3">
                   <div className="min-w-0">
-                    <strong className="text-sm text-[#f5f7fb]">{s.title}</strong>
-                    <span className="ml-2 text-xs text-[#8696b0]">{s.tag} · 赞 {s.likesCount}</span>
+                    <strong className="text-sm text-[#f5f5f7]">{s.title}</strong>
+                    <span className="ml-2 text-xs text-[#787882]">{s.tag} · 赞 {s.likesCount}</span>
                   </div>
                   <button type="button" onClick={() => void deleteEntity("science", s.id)} className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">
                     <Trash2 className="h-3 w-3" /> 删除
@@ -372,24 +372,24 @@ export function AdminClient() {
 
         {tab === "chronicle" && (
           <div>
-            <form onSubmit={addChronicle} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-[#8ab4ff]/16 bg-[#151c29] p-4 sm:grid-cols-3">
-              <input id="adminEvYear" value={newEvYear} onChange={(e) => setNewEvYear(e.target.value)} placeholder="年份（如 2027）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <select value={newEvTrack} onChange={(e) => setNewEvTrack(e.target.value as "space" | "ai")} className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white">
+            <form onSubmit={addChronicle} className="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#121215] p-4 sm:grid-cols-3">
+              <input id="adminEvYear" value={newEvYear} onChange={(e) => setNewEvYear(e.target.value)} placeholder="年份（如 2027）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <select value={newEvTrack} onChange={(e) => setNewEvTrack(e.target.value as "space" | "ai")} className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white">
                 <option value="space">深空探索</option>
                 <option value="ai">人工智能</option>
               </select>
-              <input id="adminEvTitle" value={newEvTitle} onChange={(e) => setNewEvTitle(e.target.value)} placeholder="节点标题（必填）" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white" />
-              <input id="adminEvDesc" value={newEvDesc} onChange={(e) => setNewEvDesc(e.target.value)} placeholder="节点简介" className="rounded-xl border border-white/15 bg-[#090d14] px-3.5 py-2 text-sm text-white sm:col-span-3" />
-              <button type="submit" id="adminEvSubmit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#f5f7fb] px-4 py-2 text-sm font-bold text-[#070a0f] sm:col-span-3">
+              <input id="adminEvTitle" value={newEvTitle} onChange={(e) => setNewEvTitle(e.target.value)} placeholder="节点标题（必填）" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white" />
+              <input id="adminEvDesc" value={newEvDesc} onChange={(e) => setNewEvDesc(e.target.value)} placeholder="节点简介" className="rounded-xl border border-white/14 bg-[#070709] px-3.5 py-2 text-sm text-white sm:col-span-3" />
+              <button type="submit" id="adminEvSubmit" className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-full bg-[#e8c589] px-4 py-2 text-sm font-semibold text-[#09090b] hover:bg-[#f3d7a5] sm:col-span-3">
                 <Plus className="h-4 w-4" /> 新增编年史节点
               </button>
             </form>
             <div className="flex flex-col gap-2">
               {chronicle.map((ev) => (
-                <div key={ev.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#151c29] px-4 py-3">
+                <div key={ev.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#121215] px-4 py-3">
                   <div className="min-w-0">
-                    <span className="mr-2 font-mono text-xs font-bold text-[#2dd4bf]">{ev.year}</span>
-                    <strong className="text-sm text-[#f5f7fb]">{ev.title}</strong>
+                    <span className="mr-2 font-mono text-xs font-semibold text-[#e8c589]">{ev.year}</span>
+                    <strong className="text-sm text-[#f5f5f7]">{ev.title}</strong>
                   </div>
                   <button type="button" onClick={() => void deleteEntity("chronicle", ev.id)} className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">
                     <Trash2 className="h-3 w-3" /> 删除
@@ -403,13 +403,13 @@ export function AdminClient() {
         {tab === "comments" && (
           <div className="flex flex-col gap-2.5">
             {comments.length === 0 ? (
-              <p className="py-6 text-center text-sm text-[#8696b0]">暂无留言。</p>
+              <p className="py-6 text-center text-sm text-[#787882]">暂无留言。</p>
             ) : (
               comments.map((c) => (
-                <div key={c.id} className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#151c29] px-4 py-3">
+                <div key={c.id} className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#121215] px-4 py-3">
                   <div className="min-w-0">
-                    <strong className="text-sm text-[#f5f7fb]">{c.authorName}</strong>
-                    <p className="mt-1 text-xs leading-5 text-[#aeb8cc]">{c.content}</p>
+                    <strong className="text-sm text-[#f5f5f7]">{c.authorName}</strong>
+                    <p className="mt-1 text-xs leading-5 text-[#b4b4bd]">{c.content}</p>
                   </div>
                   <button type="button" onClick={() => void removeComment(c.id)} className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-rose-400/30 bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">
                     <Trash2 className="h-3 w-3" /> 删除
