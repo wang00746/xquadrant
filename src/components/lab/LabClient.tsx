@@ -242,7 +242,7 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
         </div>
         <BlurText text="科学展厅 · 太空影像与互动实验" className="mb-2 text-[28px] font-bold text-[#f5f7fb]" />
         <p className="max-w-[780px] text-[14.5px] text-[#98a6be]">
-          汇集中国天宫空间站在轨实拍、数据库驱动的可点赞宇宙影像库、6 大天体星球重力实验、bezier-easing 光速通信模拟器与前沿 AI 实测视频。
+          汇集中国天宫空间站在轨实拍、宇宙与前沿科技影像库、6 大天体星球重力实验、深空光速通信模拟器与前沿 AI 实测视频。
         </p>
       </section>
 
@@ -281,7 +281,7 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
       <section id="gallery-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">宇宙与前沿科技影像</h2>
-          <p className="text-[13px] text-[#98a6be]">数据来自后端数据库，支持分类与关键词检索、点赞热度同步、高清大图灯箱与云端收藏</p>
+          <p className="text-[13px] text-[#98a6be]">精选航天器实拍、空间站实验与前沿算力影像，支持分类检索、点击查看大图与收藏</p>
         </div>
 
         <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -448,7 +448,7 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
       <section id="comms-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">互动实验二：深空光速通信延迟模拟器</h2>
-          <p className="text-[13px] text-[#98a6be]">使用原装 bezier-easing 驱动光束往返速度曲线，体验地球与不同天体之间的真实通信延迟</p>
+          <p className="text-[13px] text-[#98a6be]">无线电波以光速（299,792 km/s）传播，体验地球与不同天体之间的真实通信延迟</p>
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

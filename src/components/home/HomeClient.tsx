@@ -107,9 +107,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
         <BorderBeam />
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/[0.09] px-3 py-1 font-mono text-xs tracking-wider text-[#2dd4bf]">
           <span className="live-pulse h-[7px] w-[7px] rounded-full bg-[#2dd4bf]" aria-hidden="true" />
-          <span>
-            SECTOR 04 · FULLSTACK · {storageMode === "supabase" ? "SUPABASE CLOUD" : "LOCAL SERVER DB"}
-          </span>
+          <span>DEEP SPACE × FRONTIER AI · LIVE</span>
         </div>
 
         <BlurText
@@ -118,7 +116,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
         />
 
         <p className="mb-5 max-w-[740px] text-[15px] leading-7 text-[#98a6be]">
-          全面升级为 Next.js 16 + React 19 + Supabase 全栈动态科普平台：服务端代理实时 NASA/ISS 遥测、后端流式 AI 对比对话、云端收藏夹拖拽排序、点赞热度榜与动态内容管理后台一应俱全。
+          汇集深空天文影像、国际空间站实时轨道、太空物理互动实验、主流 AI 能力对比与观测社区，带你直观感受人类探索宇宙与智能前沿的脚步。
         </p>
 
         <div className="mb-7 flex flex-wrap items-center gap-3">
@@ -330,7 +328,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
               </span>
               <h3 className="text-lg font-bold text-[#f5f7fb]">当 AI 遇见深空：从图灵测试到自主巡天智能体</h3>
               <p className="mt-1 max-w-[700px] text-[13.5px] text-[#98a6be]">
-                打开双轨演进时间轴与服务端代理的 ISS 实时轨道雷达，了解深度学习如何协助深空红外观测与射电暴筛查。
+                打开双轨演进时间轴与 ISS 实时轨道雷达，了解深度学习如何协助深空红外观测与射电暴筛查。
               </p>
             </div>
             <span className="rounded-full bg-[#f5f7fb] px-5 py-2.5 text-sm font-bold text-[#070a0f]">
@@ -345,7 +343,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-[#f5f7fb]">NASA 深空影像实时库</h2>
-            <p className="text-[13px] text-[#98a6be]">经后端 /api/nasa 缓存代理同步（10 分钟服务端缓存 + 离线高清兜底）</p>
+            <p className="text-[13px] text-[#98a6be]">同步 NASA 公开深空影像档案，按主题探索并点击浏览高清天文实拍</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
@@ -361,12 +359,10 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
                 }`}
               />
               {nasaSource === "loading"
-                ? "正在经后端同步 NASA…"
-                : nasaSource === "live"
-                  ? "LIVE · 服务端直连成功"
-                  : nasaSource === "cache"
-                    ? "CACHE · 服务端缓存命中"
-                    : "LOCAL · 离线精选兜底"}
+                ? "正在加载影像…"
+                : nasaSource === "live" || nasaSource === "cache"
+                  ? "LIVE · 实时同步"
+                  : "精选馆藏影像"}
             </span>
             <button
               type="button"
@@ -475,7 +471,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-[#f5f7fb]">前沿人工智能代表</h2>
-            <p className="text-[13px] text-[#98a6be]">由数据库实时驱动，支持场景弹簧筛选、实时点赞热度与跨设备云端收藏</p>
+            <p className="text-[13px] text-[#98a6be]">精选国内外主流前沿大模型，支持按使用场景筛选、点赞与收藏</p>
           </div>
           <Link
             href="/models"
@@ -580,7 +576,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
             href="/models"
             className="inline-flex items-center rounded-full bg-[#f5f7fb] px-6 py-2.5 text-sm font-bold text-[#070a0f] no-underline transition-colors hover:bg-white"
           >
-            进入 AI 选型台 · 六维雷达与服务端流式对话 →
+            进入 AI 选型台 · 六维雷达与在线对比 →
           </Link>
         </div>
       </section>

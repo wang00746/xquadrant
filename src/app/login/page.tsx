@@ -5,11 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { useApp } from "@/components/providers/AppProvider";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { showToast } = useApp();
   const [view, setView] = useState<"login" | "register" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,23 +30,9 @@ export default function LoginPage() {
       return;
     }
 
-    if (mail === "test@example.com") {
-      if (password === "123456") {
-        sessionStorage.setItem("uq_demo_user", JSON.stringify({ id: "demo-test-user", email: mail, isDemo: true }));
-        setSuccess("✓ 测试账号登录成功，正在进入探索大厅…");
-        showToast("已登录测试账号");
-        setTimeout(() => {
-          window.location.href = "/";
-        }, 400);
-      } else {
-        setError("测试账号密码错误（提示：123456）");
-      }
-      return;
-    }
-
     const sb = getSupabaseBrowserClient();
     if (!sb) {
-      setError("尚未配置 Supabase 环境变量");
+      setError("登录服务暂不可用，请稍后重试");
       return;
     }
     setBusy(true);
@@ -57,7 +41,7 @@ export default function LoginPage() {
     if (authErr) {
       setError(`登录失败：${authErr.message}`);
     } else {
-      setSuccess("✓ 登录成功，正在同步云端数据…");
+      setSuccess("✓ 登录成功，正在进入探索大厅…");
       router.push("/");
     }
   };
@@ -72,7 +56,7 @@ export default function LoginPage() {
     }
     const sb = getSupabaseBrowserClient();
     if (!sb) {
-      setError("尚未配置 Supabase 环境变量");
+      setError("登录服务暂不可用，请稍后重试");
       return;
     }
     setBusy(true);
@@ -93,7 +77,7 @@ export default function LoginPage() {
     setSuccess("");
     const sb = getSupabaseBrowserClient();
     if (!sb) {
-      setError("尚未配置 Supabase 环境变量");
+      setError("登录服务暂不可用，请稍后重试");
       return;
     }
     setBusy(true);
@@ -135,7 +119,7 @@ export default function LoginPage() {
           <img src="/assets/2.webp" alt="未知象限" width={54} height={54} className="h-[54px] w-[54px] object-contain" />
         </div>
         <h1 className="mb-1 text-center text-2xl font-bold text-[#f5f7fb]">
-          {view === "login" ? "未知象限" : view === "register" ? "注册云端账号" : "重置密码"}
+          {view === "login" ? "未知象限" : view === "register" ? "注册账号" : "重置密码"}
         </h1>
         <p className="mb-5 text-center text-xs text-[#98a6be]">仰望深空，对话智能 · 登录同步收藏与互动</p>
 
@@ -203,7 +187,6 @@ export default function LoginPage() {
                   忘记密码？
                 </button>
               </div>
-              <p className="text-[#8696b0]">测试账号：test@example.com（密码：123456）</p>
               <Link href="/" className="mt-1 text-[13px] text-[#8ab4ff] no-underline hover:underline">
                 暂不登录，直接浏览展厅 →
               </Link>

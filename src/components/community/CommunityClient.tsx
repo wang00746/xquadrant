@@ -83,7 +83,7 @@ export function CommunityClient({
       }
       setComments((prev) => [data.item!, ...prev]);
       setContent("");
-      showToast("发布成功，已写入服务端数据库");
+      showToast("发布成功！");
     } finally {
       setSubmitting(false);
     }
@@ -97,7 +97,7 @@ export function CommunityClient({
         </div>
         <BlurText text="观测社区 · 热度排行与讨论区" className="mb-2 text-[28px] font-bold text-[#f5f7fb]" />
         <p className="max-w-[780px] text-[14.5px] text-[#98a6be]">
-          每一次点赞与留言都真实写入后端数据库，刷新或跨页面切换实时同步。看看大家最关注的 AI 模型与深空影像！
+          看看大家最关注的 AI 模型与深空影像，也欢迎留下你的观测心得与使用体验。
         </p>
       </section>
 
@@ -293,7 +293,7 @@ export function CommunityClient({
         extraLinks={[
           { href: "/", label: "探索大厅 →" },
           { href: "/models", label: "AI 选型台 →" },
-          { href: "/admin", label: "管理后台 →" },
+          { href: "/lab", label: "科学展厅 →" },
           { href: "#", label: "回到顶部 ↑" },
         ]}
       />

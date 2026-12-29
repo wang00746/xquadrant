@@ -142,7 +142,7 @@ export function FavoritesDrawer() {
           >
             <div className="flex items-center justify-between border-b border-[#8ab4ff]/15 bg-[#101621] px-5 py-4">
               <h3 id="favDialogTitle" className="text-[18px] font-bold text-[#f5f7fb]">
-                我的云端收藏夹
+                我的收藏夹
               </h3>
               <div className="flex items-center gap-2">
                 {favorites.length > 0 && (
@@ -168,7 +168,7 @@ export function FavoritesDrawer() {
             <div className="flex flex-col gap-3 overflow-y-auto p-5">
               {!user && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#58a6ff]/30 bg-[#58a6ff]/10 px-3.5 py-2.5 text-xs text-[#d8e0ee]">
-                  <span>当前以访客身份自动持久化至后端；登录账号可跨设备云端同步。</span>
+                  <span>当前收藏仅保存在本设备；登录账号后可跨设备同步。</span>
                   <Link
                     href="/login"
                     onClick={() => setDrawerOpen(false)}
@@ -181,7 +181,7 @@ export function FavoritesDrawer() {
 
               {favorites.length >= 2 && (
                 <div className="rounded-lg border border-dashed border-[#8ab4ff]/20 bg-[#8ab4ff]/[0.05] px-3 py-1.5 text-xs text-[#8696b0]">
-                  由 @dnd-kit 驱动：按住左侧 ⋮⋮ 把手拖拽或聚焦后按空格 + 方向键调整顺序，松手自动同步至后端。
+                  按住左侧 ⋮⋮ 把手可拖拽调整顺序，也支持键盘空格键 + 方向键排序。
                 </div>
               )}
 

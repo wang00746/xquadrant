@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { href: "/chronicle", label: "深空编年史" },
   { href: "/models", label: "AI 选型台" },
   { href: "/community", label: "观测社区" },
-  { href: "/admin", label: "管理后台" },
 ];
 
 export function TopNav() {

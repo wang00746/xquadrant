@@ -75,7 +75,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
         </div>
         <BlurText text="深空编年史 · 实时轨道雷达" className="mb-2 text-[28px] font-bold text-[#f5f7fb]" />
         <p className="max-w-[780px] text-[14.5px] text-[#98a6be]">
-          经由服务端 /api/iss 代理缓存实时追踪国际空间站位置，串联从数据库读取的 1950 年以来深空航天与人工智能双轨里程碑。
+          实时追踪国际空间站在轨位置，串联 1950 年以来深空航天与人工智能的双轨里程碑。
         </p>
       </section>
 
@@ -84,7 +84,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-[#f5f7fb]">国际空间站（ISS）实时轨道雷达</h2>
-            <p className="text-[13px] text-[#98a6be]">每 5 秒同步后端 /api/iss（内置短缓存与 51.6° 倾角物理推演兜底）</p>
+            <p className="text-[13px] text-[#98a6be]">每 5 秒自动更新国际空间站经纬度、轨道高度与飞行速度</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
@@ -98,12 +98,10 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
                 className={`live-pulse h-1.5 w-1.5 rounded-full ${issSource === "sim" ? "bg-[#f5b971]" : "bg-[#2dd4bf]"}`}
               />
               {issSource === "loading"
-                ? "正在接入遥测…"
-                : issSource === "live"
-                  ? "LIVE · 服务端实时遥测"
-                  : issSource === "cache"
-                    ? "CACHE · 服务端实时缓存"
-                    : "SIM · 离线物理推演"}
+                ? "正在获取轨道数据…"
+                : issSource === "live" || issSource === "cache"
+                  ? "LIVE · 实时遥测"
+                  : "轨道推演中"}
             </span>
             <button
               type="button"
@@ -231,7 +229,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
       <section id="timeline-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">深空 × AI 双轨演进时间轴</h2>
-          <p className="text-[13px] text-[#98a6be]">来自后端数据库，可在管理后台随时新增或编辑节点并立即同步前台</p>
+          <p className="text-[13px] text-[#98a6be]">按深空探索与人工智能两条主线，回顾改变人类认知边界的关键时刻</p>
         </div>
 
         <div className="mb-6">

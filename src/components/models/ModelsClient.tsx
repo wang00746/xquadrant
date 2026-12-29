@@ -108,8 +108,8 @@ export function ModelsClient({
 
   // 后端流式 AI 对话舱
   const [prompt, setPrompt] = useState("");
-  const [replyA, setReplyA] = useState("选择上方快捷问题或输入问题，由后端 /api/chat 流式并排输出对比。");
-  const [replyB, setReplyB] = useState("支持服务端环境变量托管 Key 或下方可选 BYOK（后端代理转发，无跨域限制）。");
+  const [replyA, setReplyA] = useState("选择上方快捷问题或输入任意问题，对比两位模型的回答表现。");
+  const [replyB, setReplyB] = useState("可随时切换上方「模型 A / 模型 B」，也可以在下方配置自定义 API Key 体验真实模型直连。");
   const [metaA, setMetaA] = useState("等待提问");
   const [metaB, setMetaB] = useState("等待提问");
   const [chatMode, setChatMode] = useState<"live" | "byok" | "demo">(aiProxyConfigured ? "live" : "demo");
@@ -118,7 +118,7 @@ export function ModelsClient({
   const [baseUrl, setBaseUrl] = useState("");
   const [modelName, setModelName] = useState("");
   const [apiKey, setApiKey] = useState("");
-  const [saveTip, setSaveTip] = useState("开启后，模型 A 将由 Next.js 后端安全转发调用真实 OpenAI 兼容接口。");
+  const [saveTip, setSaveTip] = useState("配置后，模型 A 将使用你填写的兼容接口生成回复，密钥仅用于当前会话。");
 
   const abortARef = useRef<AbortController | null>(null);
   const abortBRef = useRef<AbortController | null>(null);
@@ -136,7 +136,7 @@ export function ModelsClient({
     abortRef.current = ctrl;
 
     setReply("");
-    setMeta("连接后端流…");
+    setMeta("正在连接…");
 
     try {
       const useByok = allowByok && preset !== "demo" && baseUrl.trim() && apiKey.trim();
@@ -170,7 +170,7 @@ export function ModelsClient({
         return;
       }
 
-      setMeta("流式生成中…");
+      setMeta("生成中…");
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let acc = "";
@@ -180,7 +180,7 @@ export function ModelsClient({
         acc += decoder.decode(value, { stream: true });
         setReply(acc);
       }
-      setMeta(modeHeader === "live" ? "服务端 LIVE 完成" : modeHeader === "byok" ? "BYOK 代理完成" : "流式演示完成");
+      setMeta("已完成");
     } catch (err) {
       if ((err as Error)?.name === "AbortError") return;
       setReply("请求中断，请检查网络或配置。");
@@ -223,11 +223,11 @@ export function ModelsClient({
     <main className="mx-auto w-full max-w-[1080px] px-5 py-7">
       <section className="uq-panel mb-6 bg-gradient-to-br from-[#10192a]/92 to-[#0e131e]/92 px-7 py-7 sm:px-8">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/[0.09] px-3 py-1 font-mono text-xs tracking-wider text-[#2dd4bf]">
-          AI WORKBENCH · 6-AXIS RADAR &amp; STREAMING PROXY
+          AI WORKBENCH · 6-AXIS RADAR &amp; COMPARE
         </div>
         <BlurText text="AI 选型台 · 六维能力雷达与对话舱" className="mb-2 text-[28px] font-bold text-[#f5f7fb]" />
         <p className="max-w-[780px] text-[14.5px] text-[#98a6be]">
-          结合数据库动态模型库、bezier-easing 平滑插值雷达、后端流式对话代理与场景匹配向导，帮你按真实任务快速选型。
+          结合主流大模型资料库、六维能力雷达、并排对比对话与场景匹配向导，帮你按真实任务快速选型。
         </p>
       </section>
 
@@ -382,7 +382,7 @@ export function ModelsClient({
           <div>
             <h2 className="text-xl font-bold text-[#f5f7fb]">AI 在线体验与流式对比对话舱</h2>
             <p className="text-[13px] text-[#98a6be]">
-              所有请求均经由 Next.js 后端 /api/chat 流式转发，安全托管密钥并彻底解决浏览器 CORS 问题
+              选择两个模型并排提问，直观对比回答风格与思路；也可按需接入你自己的模型 API
             </p>
           </div>
           <span
@@ -394,10 +394,10 @@ export function ModelsClient({
           >
             <span className={`live-pulse h-1.5 w-1.5 rounded-full ${chatMode === "demo" ? "bg-[#f5b971]" : "bg-[#2dd4bf]"}`} />
             {chatMode === "live"
-              ? "LIVE · 服务端托管密钥"
+              ? "LIVE · 实时大模型"
               : chatMode === "byok"
-                ? "BYOK · 后端安全代理"
-                : "DEMO · 后端流式演示"}
+                ? "自定义 API 已连接"
+                : "体验模式"}
           </span>
         </div>
 
@@ -425,7 +425,7 @@ export function ModelsClient({
             type="text"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="输入任意问题，经后端流式对比模型 A 与模型 B…"
+            placeholder="输入你想对比的问题…"
             className="min-w-0 flex-1 rounded-full border border-[#8ab4ff]/25 bg-[#090d14] px-4 py-2.5 text-sm text-[#f5f7fb] outline-none placeholder:text-[#677792] focus:border-[#8ab4ff]"
           />
           <button
@@ -468,7 +468,7 @@ export function ModelsClient({
 
         <details className="mt-4 rounded-2xl border border-[#8ab4ff]/20 bg-[#0a0f18] p-3.5">
           <summary className="cursor-pointer select-none text-[13px] font-bold text-[#8ab4ff]">
-            可选 BYOK 真实大模型 API 配置（经后端安全转发，不存储你的 Key）
+            可选：自定义模型 API 配置（不保存你的密钥）
           </summary>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-xs text-[#98a6be]">
@@ -512,7 +512,7 @@ export function ModelsClient({
               />
             </label>
             <label className="flex flex-col gap-1 text-xs text-[#98a6be]">
-              API Key（仅在内存用于本次代理）
+              API Key（仅当前会话有效，不保存）
               <input
                 type="password"
                 value={apiKey}
@@ -528,10 +528,10 @@ export function ModelsClient({
               onClick={() => {
                 if (preset !== "demo" && baseUrl && apiKey) {
                   setChatMode("byok");
-                  setSaveTip("✓ 已就绪：发送提问时模型 A 将经由后端代理调用该真实接口。");
+                  setSaveTip("✓ 已就绪：发送提问时模型 A 将使用该自定义接口。");
                 } else {
                   setChatMode(aiProxyConfigured ? "live" : "demo");
-                  setSaveTip("已恢复默认后端模式。");
+                  setSaveTip("已恢复默认体验模式。");
                 }
               }}
               className="cursor-pointer rounded-full border border-[#8ab4ff]/30 px-4 py-1.5 text-xs font-bold text-[#d8e0ee] hover:bg-[#8ab4ff]/15"
@@ -546,7 +546,7 @@ export function ModelsClient({
       {/* 交互式场景选型向导（修复 match-badge 绝不换行） */}
       <section id="wizard-section" className="uq-panel mb-6 p-6 sm:p-8">
         <h2 className="mb-1 text-xl font-bold text-[#f5f7fb]">交互式 AI 场景选型向导</h2>
-        <p className="mb-4 text-[13px] text-[#98a6be]">点击你最常见的 1 个或多个场景，Top 3 推荐卡片通过 motion layout 丝滑重排</p>
+        <p className="mb-4 text-[13px] text-[#98a6be]">点选你最常见的 1 个或多个使用场景，为你实时匹配最合适的 Top 3 模型</p>
 
         <div className="mb-5 flex flex-wrap gap-2.5">
           {WIZARD_SCENES.map((s) => {
@@ -607,7 +607,7 @@ export function ModelsClient({
       {/* 全景速查表 */}
       <section id="matrix-section" className="uq-panel p-6 sm:p-8">
         <h2 className="mb-1 text-xl font-bold text-[#f5f7fb]">主流 AI 能力全景速查表</h2>
-        <p className="mb-4 text-[13px] text-[#98a6be]">实时同步后端数据库（含当前社区获赞热度）</p>
+        <p className="mb-4 text-[13px] text-[#98a6be]">汇总主流模型定位、核心擅长场景与社区关注热度</p>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-[13.5px]">

@@ -225,8 +225,7 @@ export function AdminClient() {
           </div>
           <BlurText text="管理后台解锁" className="mb-2 text-2xl font-bold text-[#f5f7fb]" />
           <p className="mb-5 text-[13.5px] leading-6 text-[#98a6be]">
-            用于实时增删改 AI 模型库、科学影像、深空编年史与审核社区留言。本地默认口令：
-            <code className="ml-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[#2dd4bf]">quadrant-admin</code>
+            仅限站点管理员访问，请输入管理员口令以管理内容与审核留言。
           </p>
           <form onSubmit={handleLogin} className="flex flex-col gap-3">
             <input

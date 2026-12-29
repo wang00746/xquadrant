@@ -246,7 +246,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
     setUser(null);
     await loadRemoteState(null);
-    showToast("已退出登录，当前为访客同步模式");
+    showToast("已退出登录");
   }, [loadRemoteState, showToast]);
 
   return (

@@ -547,7 +547,7 @@ export const INITIAL_COMMENTS: CommentItem[] = [
     channel: "feedback",
     authorId: "seed-3",
     authorName: "星轨旅人",
-    content: "升级成全栈动态站之后收藏夹居然支持拖拽排序并同步到服务端了，期待后续加入更多太阳系探测器实况数据！",
+    content: "收藏夹居然支持拖拽排序，整理自己喜欢的深空影像和 AI 模型特别方便，期待后续加入更多太阳系探测器实况数据！",
     createdAt: "2026-12-29T06:15:00.000Z",
   },
 ];

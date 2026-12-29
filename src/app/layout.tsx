@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 export const metadata: Metadata = {
   title: "未知象限 · 深空探索与前沿人工智能平台",
   description:
-    "融合深空观测影像、实时轨道遥测、物理互动实验、前沿 AI 模型对比、流式对话代理与观测社区的全栈动态科普平台。",
+    "探索深空天文影像、国际空间站实时轨道、行星物理互动实验、前沿 AI 模型对比与观测交流社区。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

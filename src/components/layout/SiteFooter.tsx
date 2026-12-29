@@ -17,7 +17,7 @@ export function SiteFooter() {
               <strong className="text-lg tracking-wider text-[#f5f7fb]">未知象限</strong>
             </div>
             <p className="max-w-[340px] leading-7 text-[#98a6be]">
-              从深空红外观测到前沿通用人工智能，以全栈动态平台记录人类以科学与理性拓展未知边界的每一次探索。
+              从深空红外观测到前沿通用人工智能，记录人类以科学与理性拓展未知边界的每一次探索。
             </p>
           </div>
 
@@ -33,12 +33,12 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h4 className="mb-3 text-xs font-bold tracking-wider text-[#8696b0]">动态能力</h4>
+              <h4 className="mb-3 text-xs font-bold tracking-wider text-[#8696b0]">特色功能</h4>
               <ul className="flex flex-col gap-2.5">
                 <li><Link href="/community" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">观测社区与热度榜</Link></li>
-                <li><Link href="/admin" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">动态内容管理后台</Link></li>
+                <li><Link href="/lab#gravity-section" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">星球重力与光速实验</Link></li>
                 <li><Link href="/chronicle#radar-section" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">ISS 实时轨道雷达</Link></li>
-                <li><Link href="/models#chat-section" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">AI 后端流式对话舱</Link></li>
+                <li><Link href="/models#chat-section" className="text-[#f5f7fb]/85 no-underline hover:text-white hover:underline">AI 模型对比对话</Link></li>
               </ul>
             </div>
 
@@ -84,7 +84,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-5 text-xs text-[#8696b0]">
-          <span>© 2026 未知象限 · Next.js 16 + Cloudflare Workers + Supabase 全栈动态版</span>
+          <span>© 2026 未知象限</span>
           <a href="#" className="font-bold text-[#d8e0ee] no-underline hover:text-white">
             返回顶部 ↑
           </a>
