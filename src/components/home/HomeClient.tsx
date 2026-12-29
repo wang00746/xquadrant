@@ -9,6 +9,7 @@ import {
   BANNER_DETAILS,
   NASA_FALLBACK_BY_TOPIC,
   SPACE_HERO_DETAIL,
+  SPACE_SECONDARY_DETAILS,
   type AIModel,
   type NasaItem,
 } from "@/lib/seed-data";
@@ -189,17 +190,22 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
               alt={BANNER_DETAILS[slideIdx].alt || BANNER_DETAILS[slideIdx].title}
               className="h-full w-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/32 to-black/15" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pt-12 pb-12 sm:px-9">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/86 via-black/22 to-black/10" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pt-10 pb-11 sm:px-9">
               <span className="mb-2 inline-block rounded-full border border-[#e8c589]/35 bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-[#e8c589]">
                 {BANNER_DETAILS[slideIdx].tag}
               </span>
-              <h2 className="mb-1.5 text-xl font-semibold text-[#f5f5f7] sm:text-2xl">
+              <h2 className="mb-1 text-xl font-semibold text-[#f5f5f7] sm:text-2xl">
                 {BANNER_DETAILS[slideIdx].title}
               </h2>
-              <p className="max-w-[700px] text-[13.5px] leading-6 text-[#d2d2d7]">
-                {BANNER_DETAILS[slideIdx].desc}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="max-w-[640px] text-[13.5px] leading-6 text-[#d2d2d7]">
+                  {BANNER_DETAILS[slideIdx].shortCaption || BANNER_DETAILS[slideIdx].desc}
+                </p>
+                <span className="hidden text-xs font-medium text-[#e8c589] sm:inline">
+                  阅读完整影像档案 →
+                </span>
+              </div>
             </div>
           </motion.button>
         </AnimatePresence>
@@ -238,7 +244,7 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
             e.stopPropagation();
             setSlideIdx((i) => (i - 1 + BANNER_DETAILS.length) % BANNER_DETAILS.length);
           }}
-          className="absolute left-3.5 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-white hover:bg-black/85"
+          className="absolute left-3.5 top-[34%] z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-white hover:bg-black/85 sm:top-1/2"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -249,7 +255,7 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
             e.stopPropagation();
             setSlideIdx((i) => (i + 1) % BANNER_DETAILS.length);
           }}
-          className="absolute right-3.5 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-white hover:bg-black/85"
+          className="absolute right-3.5 top-[34%] z-10 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-white hover:bg-black/85 sm:top-1/2"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -289,11 +295,11 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
             <SpotlightCard
               role="button"
               tabIndex={0}
-              onClick={() => openLightbox([SPACE_HERO_DETAIL], 0)}
+              onClick={() => openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 0)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  openLightbox([SPACE_HERO_DETAIL], 0);
+                  openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 0);
                 }
               }}
               className="flex h-full cursor-pointer flex-col rounded-[18px] border border-white/[0.09] bg-[#121215] transition-colors hover:border-[#e8c589]/35"
@@ -307,40 +313,62 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <span className="mb-2 inline-block self-start rounded-full border border-[#e8c589]/25 bg-[#e8c589]/10 px-2.5 py-0.5 text-xs font-medium text-[#e8c589]">
-                  深空观测 · JWST · 点击放大
+                  JWST · 空间望远镜 · 查看档案
                 </span>
                 <h3 className="mb-1.5 text-lg font-semibold text-[#f5f5f7]">韦伯空间望远镜</h3>
                 <p className="text-[13.5px] leading-6 text-[#9a9aa3]">
-                  18 片镀金铍金属六边形主镜在日地 L2 点（距地约 150 万公里）展开，靠 5 层网球场大小的遮阳板降温，捕捉宇宙诞生后最早一批星系的红外微光。
+                  18 片镀金铍金属六边形主镜在日地 L2 点展开，借助极低温红外载荷穿透尘埃观测宇宙早期星系与系外行星大气。
                 </p>
               </div>
             </SpotlightCard>
           </div>
 
           <div className="col-span-12 flex flex-col gap-4 sm:grid sm:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
-            <SpotlightCard className="flex flex-1 flex-col rounded-[18px] border border-white/[0.09] bg-[#121215]">
+            <SpotlightCard
+              role="button"
+              tabIndex={0}
+              onClick={() => openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 1)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 1);
+                }
+              }}
+              className="flex flex-1 cursor-pointer flex-col rounded-[18px] border border-white/[0.09] bg-[#121215] transition-colors hover:border-[#e8c589]/35"
+            >
               <div className="h-[130px] w-full overflow-hidden bg-black">
                 <img src="/assets/home/韦伯主镜展开延时.gif" alt="韦伯主镜展开延时" className="h-full w-full object-cover" />
               </div>
               <div className="p-4">
                 <span className="mb-1.5 inline-block rounded-full border border-[#e8c589]/25 bg-[#e8c589]/10 px-2.5 py-0.5 text-xs font-medium text-[#e8c589]">
-                  JWST 洁净室延时
+                  JWST · 工程实拍
                 </span>
                 <h3 className="text-base font-semibold text-[#f5f5f7]">韦伯主镜展开测试</h3>
-                <p className="mt-1 text-[13px] text-[#9a9aa3]">地面总装洁净室内主镜侧翼展开与微调连续实拍。</p>
+                <p className="mt-1 text-[13px] text-[#9a9aa3]">地面无尘洁净室内主镜侧翼展开与微调连续实拍。</p>
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="flex flex-1 flex-col rounded-[18px] border border-white/[0.09] bg-[#121215]">
+            <SpotlightCard
+              role="button"
+              tabIndex={0}
+              onClick={() => openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 2)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openLightbox([SPACE_HERO_DETAIL, ...SPACE_SECONDARY_DETAILS], 2);
+                }
+              }}
+              className="flex flex-1 cursor-pointer flex-col rounded-[18px] border border-white/[0.09] bg-[#121215] transition-colors hover:border-[#e8c589]/35"
+            >
               <div className="h-[130px] w-full overflow-hidden bg-black">
                 <img src="/assets/home/动态自转地球.svg" alt="SVG 动态自转地球与环绕卫星" className="h-full w-full object-cover" />
               </div>
               <div className="p-4">
                 <span className="mb-1.5 inline-block rounded-full border border-[#7ab3ff]/25 bg-[#7ab3ff]/10 px-2.5 py-0.5 text-xs font-medium text-[#7ab3ff]">
-                  矢量轨道模型
+                  轨道示意图 · SVG 矢量
                 </span>
                 <h3 className="text-base font-semibold text-[#f5f5f7]">地球自转与卫星轨道</h3>
-                <p className="mt-1 text-[13px] text-[#9a9aa3]">平均半径 6,371 km、自转周期 23h56m，任意缩放清晰。</p>
+                <p className="mt-1 text-[13px] text-[#9a9aa3]">平均半径 6,371 km、恒星日 23h56m，任意缩放清晰。</p>
               </div>
             </SpotlightCard>
           </div>
@@ -426,11 +454,16 @@ export function HomeClient({ initialModels, storageMode: _storageMode }: { initi
                     tabIndex={0}
                     onClick={() =>
                       openLightbox(
-                        nasaItems.map((n) => ({
+                        nasaItems.map((n, nIdx) => ({
                           src: n.src,
+                          fallbackSrc: fallbackPool[nIdx % fallbackPool.length]?.src || "/assets/home/鹰星云创生之柱.jpg",
                           title: n.title,
                           tag: n.tag,
                           desc: n.desc,
+                          scienceNote: n.scienceNote,
+                          mission: n.mission,
+                          location: n.location,
+                          date: n.date,
                           rawEnTitle: n.rawEnTitle,
                           rawEnDesc: n.rawEnDesc,
                           credit: n.credit,

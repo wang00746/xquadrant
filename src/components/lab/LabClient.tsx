@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import BezierEasing from "bezier-easing";
-import { COMMS_TARGETS, LAB_PLANETS, type ScienceCategory, type ScienceItem } from "@/lib/seed-data";
+import { COMMS_TARGETS, LAB_PLANETS, SCIENCE_ARCHIVE_META, type ScienceCategory, type ScienceItem } from "@/lib/seed-data";
 import { useApp } from "@/components/providers/AppProvider";
 import { BlurText } from "@/components/motion/BlurText";
 import { MotionNumber } from "@/components/motion/MotionNumber";
@@ -295,9 +295,12 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
           <span className="mb-2.5 inline-block self-start rounded-full border border-[#e8c589]/25 bg-[#e8c589]/10 px-2.5 py-0.5 text-xs font-medium text-[#e8c589]">
             中国天宫 · 在轨实验环境
           </span>
-          <h3 className="mb-2.5 text-xl font-semibold text-[#f5f5f7]">微重力下的国家太空实验室</h3>
-          <p className="mb-4 text-[14px] leading-7 text-[#9a9aa3]">
-            运行于约 400 公里近地轨道，每 90 分钟绕地球飞行一圈。在核心舱与实验舱持续失重环境里，航天员开展着地面无法复现的物理、燃烧与生命科学实验。
+          <h3 className="mb-1.5 text-xl font-semibold text-[#f5f5f7]">微重力下的国家太空实验室</h3>
+          <div className="mb-3 font-mono text-[11.5px] text-[#9a9aa3]">
+            轨道高度：约 400 km · 绕飞周期：90 min · 署名：CMSE
+          </div>
+          <p className="mb-4 text-[14px] leading-7 text-[#d2d2d7]">
+            画面展示中国天宫空间站在近地轨道的运行状态。在核心舱与实验舱持续失重环境里，浮力对流几乎消失，航天员得以开展地面无法复现的燃烧、流体与生命科学实验。
           </p>
           <Link
             href="/chronicle#radar-section"
@@ -343,13 +346,20 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
                   tabIndex={0}
                   onClick={() =>
                     openLightbox(
-                      filtered.map((x) => ({
-                        src: x.src,
-                        tag: x.tag,
-                        title: x.title,
-                        desc: x.detailDesc,
-                        credit: x.credit,
-                      })),
+                      filtered.map((x) => {
+                        const meta = SCIENCE_ARCHIVE_META[x.id];
+                        return {
+                          src: x.src,
+                          tag: x.tag,
+                          title: x.title,
+                          desc: x.detailDesc,
+                          scienceNote: meta?.scienceNote,
+                          mission: meta?.mission,
+                          location: meta?.location,
+                          date: meta?.date,
+                          credit: x.credit,
+                        };
+                      }),
                       idx
                     )
                   }
@@ -653,12 +663,15 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
           <span className="mb-2.5 inline-block self-start rounded-full border border-[#e8c589]/25 bg-[#e8c589]/10 px-2.5 py-0.5 text-xs font-medium text-[#e8c589]">
             音视频多模态 · OpenAI GPT-6.3 Astra
           </span>
-          <h3 className="mb-2.5 text-xl font-semibold text-[#f5f5f7]">GPT-6.3 Astra 重建网球三维运动轨迹</h3>
-          <p className="mb-3 text-[14px] leading-7 text-[#9a9aa3]">
-            针对一段单机位合成网球对拉视频，模型结合画面与击球声、弹地声等时间锚点，推算并画出球的三维轨迹、越网高度透视图与落点俯视图。
+          <h3 className="mb-1.5 text-xl font-semibold text-[#f5f5f7]">GPT-6.3 Astra 重建网球三维运动轨迹</h3>
+          <div className="mb-3 font-mono text-[11.5px] text-[#9a9aa3]">
+            发布：2026-12 · 输入：单机位视频 + 声学 · 署名：OpenAI
+          </div>
+          <p className="mb-3 text-[14px] leading-7 text-[#d2d2d7]">
+            针对一段单机位合成网球对拉视频，模型结合画面像素与击球声、弹地声时间锚点，推算出球的三维轨迹、越网高度透视图与落点俯视图。
           </p>
-          <p className="text-[13.5px] leading-7 text-[#787882]">
-            注：演示结果属于多模态推理估算与可视化重建，并非专业多机位物理测量鹰眼系统，展示的是同步理解“画面—声音—空间物理”的潜力。
+          <p className="text-[13px] leading-6 text-[#9a9aa3]">
+            说明：演示结果属于多模态推理估算与可视化重建，并非专业多机位物理测量鹰眼系统，重点展示同步理解“画面—声音—空间物理”的能力。
           </p>
         </div>
       </SpotlightCard>
@@ -668,12 +681,15 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
           <span className="mb-2.5 inline-block self-start rounded-full border border-[#7ab3ff]/25 bg-[#7ab3ff]/10 px-2.5 py-0.5 text-xs font-medium text-[#7ab3ff]">
             自主智能体 · Google Gemini Agent
           </span>
-          <h3 className="mb-2.5 text-xl font-semibold text-[#f5f5f7]">Gemini Agent：把多步操作交给随身智能体</h3>
-          <p className="mb-3 text-[14px] leading-7 text-[#9a9aa3]">
-            AI 不再停留在“你问一句、我答一句”的聊天框，而是能理解自然语言目标，自己串联多个应用和步骤去把繁琐流程跑完。
+          <h3 className="mb-1.5 text-xl font-semibold text-[#f5f5f7]">Gemini Agent：把多步操作交给随身智能体</h3>
+          <div className="mb-3 font-mono text-[11.5px] text-[#9a9aa3]">
+            形态：跨应用自主智能体 · 署名：Google DeepMind
+          </div>
+          <p className="mb-3 text-[14px] leading-7 text-[#d2d2d7]">
+            AI 不再局限于“你问一句、我答一句”的聊天框，而能拆解自然语言目标，自主串联多个应用和步骤完成检索、比对与执行。
           </p>
-          <p className="text-[13.5px] leading-7 text-[#787882]">
-            把检索、比对、整理和执行收拢成一次简单托付，让工具隐身幕后服务于日常生活。
+          <p className="text-[13px] leading-6 text-[#9a9aa3]">
+            科学意义：展示了基础模型从单一文本生成向长程规划与工具协同演进的技术趋势。
           </p>
         </div>
         <div className="min-h-[240px] w-full shrink-0 bg-black md:w-[44%]">

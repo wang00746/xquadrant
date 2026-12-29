@@ -16,7 +16,7 @@ interface SpringTabsProps<T extends string> {
 }
 
 /**
- * Animate UI 风格共享布局弹簧胶囊 Tabs（原装 motion/react layoutId）
+ * Animate UI 风格共享布局弹簧胶囊 Tabs（窄屏单行滚动紧凑排布，杜绝折行掉字）
  */
 export function SpringTabs<T extends string>({
   layoutId,
@@ -27,7 +27,7 @@ export function SpringTabs<T extends string>({
 }: SpringTabsProps<T>) {
   return (
     <div
-      className={`relative inline-flex flex-wrap items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 ${className}`}
+      className={`relative inline-flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto rounded-full border border-white/10 bg-white/[0.04] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
       role="tablist"
     >
       {options.map((opt) => {
@@ -39,7 +39,7 @@ export function SpringTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.key)}
-            className={`relative z-10 cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors active:scale-95 ${
+            className={`relative z-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors active:scale-95 sm:px-4 sm:text-[13px] ${
               active ? "text-[#09090b]" : "text-[#9a9aa3] hover:text-[#f5f5f7]"
             }`}
           >

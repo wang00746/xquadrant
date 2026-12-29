@@ -5,11 +5,46 @@ export const dynamic = "force-dynamic";
 
 type NasaTopic = keyof typeof NASA_FALLBACK_BY_TOPIC;
 
-const TOPIC_MAP: Record<NasaTopic, { query: string; tag: string; cnLabel: string }> = {
-  webb: { query: "james webb nebula", tag: "NASA · JWST", cnLabel: "韦伯望远镜星云观测" },
-  mars: { query: "perseverance mars surface", tag: "NASA · 火星探测", cnLabel: "毅力号火星地表影像" },
-  earth: { query: "earth from space station", tag: "NASA · 近地轨道", cnLabel: "空间站俯瞰地球影像" },
-  galaxy: { query: "hubble galaxy", tag: "NASA · 深空星系", cnLabel: "哈勃深空星系观测" },
+const TOPIC_MAP: Record<
+  NasaTopic,
+  { query: string; tag: string; cnLabel: string; mission: string; location: string; scienceNote: string }
+> = {
+  webb: {
+    query: "james webb nebula",
+    tag: "NASA · JWST",
+    cnLabel: "韦伯望远镜星云观测",
+    mission: "James Webb Space Telescope · NIRCam / MIRI",
+    location: "深空恒星形成区（银河系）",
+    scienceNote:
+      "韦伯望远镜驻留于日地拉格朗日 L2 点，利用近红外与中红外波段穿透厚重星际尘埃，追踪恒星诞生与分子云演化过程。完整科研细节可展开下方 NASA 英文原始图注核对。",
+  },
+  mars: {
+    query: "perseverance mars surface",
+    tag: "NASA · 火星探测",
+    cnLabel: "毅力号火星地表影像",
+    mission: "Perseverance Mars Rover · JPL",
+    location: "火星杰泽罗陨石坑（Jezero Crater）",
+    scienceNote:
+      "该区域保留着远古湖泊与三角洲沉积地貌，是寻找火星古代微生物活动线索并采集岩芯样本的关键科学目标。完整勘测编号与参数见下方英文原始图注。",
+  },
+  earth: {
+    query: "earth from space station",
+    tag: "NASA · 近地轨道",
+    cnLabel: "空间站俯瞰地球影像",
+    mission: "International Space Station（ISS）",
+    location: "近地轨道（高度约 400 km）",
+    scienceNote:
+      "国际空间站每 90 分钟绕地球一周，轨道摄影档案长期记录云系演进、极光带、地表生态与大气弧线变化，为地球科学提供连续对照样本。",
+  },
+  galaxy: {
+    query: "hubble galaxy",
+    tag: "NASA · 深空星系",
+    cnLabel: "哈勃深空星系观测",
+    mission: "Hubble Space Telescope（HST）",
+    location: "河外星系深空场",
+    scienceNote:
+      "哈勃在地球大气层之上以极高角分辨率记录星系旋臂、恒星形成区与引力相互作用，为研究宇宙大尺度结构演进奠定了基础。",
+  },
 };
 
 const NASA_TERM_CN: Array<[RegExp, string]> = [
@@ -58,23 +93,27 @@ function localizeNasaMeta(rawTitle: string, rawDesc: string, topic: NasaTopic, d
         ? `${matched[0]} · ${conf.cnLabel}`
         : `${conf.cnLabel}${date ? `（${date.slice(0, 7)}）` : ""}`;
 
-  const descParts: string[] = [`NASA 开放影像库实拍归档${date ? `（摄于 ${date}）` : ""}。`];
-  if (matched.length > 0) {
-    descParts.push(`画面涉及 ${matched.join("、")}。`);
-  }
+  const descParts: string[] = [
+    `这幅由 NASA 开放影像库归档的实拍影像${date ? `（归档日期 ${date}）` : ""}呈现了`,
+    matched.length > 0 ? `${matched.join("、")}的观测画面。` : `${conf.cnLabel}目标。`,
+  ];
   if (/infrared|nircam|miri/i.test(combined)) {
-    descParts.push("采用红外波段成像，可穿透厚重星际尘埃显现恒星与星系细节。");
+    descParts.push("画面基于红外波段合成，突出呈现了星际尘埃边界与深处天体的发光结构。");
   } else if (/panorama|mosaic/i.test(combined)) {
-    descParts.push("由多幅高分辨率照片拼接合成全景视野。");
+    descParts.push("成片由多幅高分辨率观测帧拼接合成，完整展现大范围地貌或星云细节。");
   } else if (/mars|rover|crater|sol/i.test(combined)) {
-    descParts.push("记录火星表面地貌、岩石纹理与探测车勘测轨迹。");
+    descParts.push("镜头直击火星表面岩层纹理、风成沙丘与探测车勘测路径。");
   } else if (/earth|horizon|limb|atmosphere/i.test(combined)) {
-    descParts.push("从近地轨道视角记录地球云系、海洋与大气弧线。");
-  } else {
-    descParts.push("点击大图可折叠展开查看 NASA 英文原始档案说明。");
+    descParts.push("视角沿近地轨道掠过地球大气弧线，清晰呈现云系、海洋与昼夜明暗交界。");
   }
 
-  return { cnTitle, cnDesc: descParts.join("") };
+  return {
+    cnTitle,
+    cnDesc: descParts.join(""),
+    scienceNote: conf.scienceNote,
+    mission: conf.mission,
+    location: matched.length > 0 ? matched[0] : conf.location,
+  };
 }
 
 const nasaCache = new Map<string, { items: NasaItem[]; cachedAt: number }>();
@@ -132,18 +171,21 @@ export async function GET(req: NextRequest) {
           .replace(/<[^>]+>/g, "")
           .trim();
         const date = (meta.date_created || "").slice(0, 10);
-        const { cnTitle, cnDesc } = localizeNasaMeta(rawEnTitle, rawEnDesc, topic, date);
+        const localized = localizeNasaMeta(rawEnTitle, rawEnDesc, topic, date);
 
         return {
           id: `nasa-${meta.nasa_id || `${topic}-${idx}`}`,
           src: x.links![0].href!,
-          title: cnTitle,
-          desc: cnDesc,
+          title: localized.cnTitle,
+          desc: localized.cnDesc,
+          scienceNote: localized.scienceNote,
+          mission: localized.mission,
+          location: localized.location,
           rawEnTitle,
           rawEnDesc,
           tag: conf.tag,
           date,
-          credit: `影像来源：NASA Images API${meta.center ? ` / ${meta.center}` : ""}`,
+          credit: `NASA Images API${meta.center ? `, ${meta.center}` : ""}`,
         };
       });
 

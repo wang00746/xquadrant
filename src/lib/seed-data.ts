@@ -89,6 +89,9 @@ export interface NasaItem {
   src: string;
   title: string;
   desc: string;
+  scienceNote?: string;
+  mission?: string;
+  location?: string;
   rawEnTitle?: string;
   rawEnDesc?: string;
   tag: string;
@@ -107,10 +110,16 @@ export interface IssState {
 
 export interface LightboxEntry {
   src: string;
+  fallbackSrc?: string;
   alt?: string;
   tag: string;
   title: string;
+  shortCaption?: string;
   desc: string;
+  scienceNote?: string;
+  mission?: string;
+  location?: string;
+  date?: string;
   rawEnTitle?: string;
   rawEnDesc?: string;
   credit: string;
@@ -470,6 +479,75 @@ export const TASK_RECOMMENDATIONS: TaskRecommendation[] = [
   },
 ];
 
+export const SCIENCE_ARCHIVE_META: Record<
+  string,
+  { mission: string; location: string; date: string; scienceNote: string }
+> = {
+  "lab-tiangong": {
+    mission: "中国天宫空间站 · 神舟绕飞相机",
+    location: "近地轨道（约 390–400 km）",
+    date: "2023-10",
+    scienceNote:
+      "“T”字基本构型由天和核心舱及问天、梦天两个实验舱组成，运行倾角约 41.5°，每 90 分钟绕地球一周，长期为微重力物理、空间材料与生命科学提供在轨实验环境。",
+  },
+  "lab-mars-rover": {
+    mission: "Mars Perseverance Rover · Mastcam-Z",
+    location: "火星杰泽罗陨石坑（Jezero Crater）",
+    date: "2026-10",
+    scienceNote:
+      "地火单程通信延迟在 3 至 22 分钟之间，巡视器依靠升级版 AutoNav 系统在行进中实时生成三维危险图并绕开砾石与沙坑，已自主完成超过 90% 的行驶里程。",
+  },
+  "lab-microgravity": {
+    mission: "空间站微重力燃烧实验柜",
+    location: "近地轨道微重力环境",
+    date: "2024",
+    scienceNote:
+      "在持续失重条件下，浮力对流几乎消失，火焰不再拉长成水滴形，而收缩为由分子扩散主导的蓝色球面；液体也主要由表面张力塑形，便于精准测量基础物理参数。",
+  },
+  "lab-antenna": {
+    mission: "深空测控网 · 大口径抛物面天线",
+    location: "地面深空站 ↔ 地月 / 行星际空间",
+    date: "2024",
+    scienceNote:
+      "地月通信单程光时约 1.28 秒，而火星近距达 4 分 20 秒、旅行者 1 号已突破 24 小时。超低噪声接收机与大口径反射面共同保障微弱回波信号的稳定解码。",
+  },
+  "lab-wafer": {
+    mission: "极紫外光刻（EUV）单晶硅晶圆",
+    location: "纳米级半导体制造",
+    date: "2025",
+    scienceNote:
+      "13.5 纳米波长的极紫外光可在单晶硅片上蚀刻出数百亿枚晶体管，为现代人工智能训练集群与深空巡天超算提供底层算力支撑。",
+  },
+  "lab-quantum": {
+    mission: "超导量子处理器 · 多级稀释制冷机",
+    location: "极低温实验环境（约 10–15 mK）",
+    date: "2025",
+    scienceNote:
+      "超导量子比特极易受热噪声干扰，须置于比宇宙微波背景辐射（2.7 K）更冷约 200 倍的稀释制冷机内，以延长相干时间并验证分子模拟等特定算力优势。",
+  },
+  "lab-euclid": {
+    mission: "ESA Euclid 暗宇宙空间望远镜",
+    location: "日地拉格朗日 L2 点（距地约 150 万 km）",
+    date: "2023-07",
+    scienceNote:
+      "Euclid 计划观测超过十亿个星系的三维位置与微弱引力透镜形变，用于反推看不见的暗物质分布，并检验暗能量随宇宙演化的变化规律。",
+  },
+  "lab-bio": {
+    mission: "空间站生命生态实验柜",
+    location: "近地轨道微重力与辐射环境",
+    date: "2024",
+    scienceNote:
+      "在轨培育拟南芥、水稻等模式植物并持续监测细胞代谢，可帮助研究者评估脱离地球重力与磁场保护后生命的适应机制，为长期深空驻留积累保障数据。",
+  },
+  "lab-arm": {
+    mission: "视觉语言动作模型（VLA）× 六维力控",
+    location: "具身智能实验室",
+    date: "2026",
+    scienceNote:
+      "结合视觉感知、语言指令理解与关节力矩闭环反馈，智能机械臂不再局限于预设示教轨迹，而能在非结构化环境中自主调整抓取姿态与接触力度。",
+  },
+};
+
 export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
   {
     id: "lab-tiangong",
@@ -481,8 +559,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 500,
     summary: "神舟飞船绕飞拍下的“T”字构型全景，悬浮在地球薄薄的蓝色大气弧线上。",
     detailDesc:
-      "由神舟飞船在轨绕飞拍摄的天宫空间站全景。“T”字基本构型由天和核心舱与问天、梦天两个实验舱组成，在约 400 公里轨道上长期支撑微重力物理、空间材料与生命科学实验。",
-    credit: "影像来源：中国载人航天工程网（CMSE）",
+      "这幅由神舟飞船在轨绕飞拍摄的画面展示了中国天宫空间站的完整“T”字构型，太阳翼伸展在深黑太空背景中，下方是地球微亮的蓝色大气层弧线与云系。",
+    credit: "CMSE（中国载人航天工程网）",
     sortOrder: 1,
     likesCount: 0,
   },
@@ -496,8 +574,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 1080,
     summary: "在火星古老河床遗迹上自己看路避障、钻取岩芯，不必等地球遥控每一步。",
     detailDesc:
-      "火星巡视器搭载高分辨率立体导航相机与激光光谱仪，配合机载自主视觉避障算法，能够在信号延迟数分钟乃至数十分钟的环境下自行规划路线并采集古老河床岩芯样本。",
-    credit: "影像来源：美国宇航局（NASA）",
+      "画面记录了火星巡视器在遍布碎石与浅色沉积岩的古老地表行驶与作业的状态，桅杆顶部的立体导航相机与激光光谱仪正朝向目标岩石区域。",
+    credit: "NASA, JPL-Caltech",
     sortOrder: 2,
     likesCount: 0,
   },
@@ -511,8 +589,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 756,
     summary: "离开重力对流后，火焰缩成蓝色圆球，液滴也乖乖聚成几乎完美的球体。",
     detailDesc:
-      "在持续失重环境中，热空气不再上升形成浮力对流，火焰会呈现罕见的蓝色球状燃烧形态，液滴也在表面张力主导下聚拢成接近完美的球体，为燃烧与流体理论提供纯净实验场。",
-    credit: "影像来源：空间站科学实验档案",
+      "画面呈现了轨道实验舱微重力环境下的流体与燃烧状态：没有了地面上向上的火舌与重力下坠，液滴在表面张力作用下聚拢成规则球体，火焰呈现出均匀的蓝色球壳。",
+    credit: "空间站科学实验档案",
     sortOrder: 3,
     likesCount: 0,
   },
@@ -526,8 +604,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 1440,
     summary: "巨型抛物面天线默默守望深空，打捞百亿公里外弱到难以想象的无线电低语。",
     detailDesc:
-      "地月通信单程约 1.28 秒，而深空探测器传回地球的无线电信号往往弱到只有几瓦特灯泡散射到全球的面积。巨型抛物面射电天线阵列与中继星共同织就了跨行星测控网络。",
-    credit: "影像来源：深空测控网络",
+      "巨大的抛物面射电天线将反射面精准对准深空目标方向，负责接收来自地月空间乃至太阳系边缘探测器传回的遥测与科学影像数据。",
+    credit: "深空测控网络",
     sortOrder: 4,
     likesCount: 0,
   },
@@ -541,8 +619,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 768,
     summary: "极紫外光在单晶硅上蚀刻出数百亿晶体管，撑起今天的大模型与科学超算。",
     detailDesc:
-      "现代极紫外（EUV）光刻技术在纯度极高的单晶硅晶圆上雕刻出数百亿枚纳米级晶体管。每一张望远镜巡天星图和每一轮大模型推理，底层都离不开这片微缩硅基城市。",
-    credit: "影像来源：前沿半导体影像库",
+      "高纯度单晶硅晶圆表面排列着致密且高度规则的芯片阵列，在光线反射下呈现出微米至纳米级光刻结构特有的干涉色泽。",
+    credit: "前沿半导体影像库",
     sortOrder: 5,
     likesCount: 0,
   },
@@ -556,8 +634,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 674,
     summary: "镀金吊灯般的稀释制冷机将芯片冷却到接近绝对零度，探索分子模拟新边界。",
     detailDesc:
-      "超导量子芯片须置于约 10–15 毫开尔文的极低温稀释制冷机内以抑制热噪声，比星际空间背景辐射还冷得多。研究者正借此探索药物分子模拟与复杂组合优化难题。",
-    credit: "影像来源：量子计算实验室",
+      "多层镀金盘体与精密同轴线缆自上而下逐级降温，将最底部的超导量子芯片隔绝于外界电磁干扰与热辐射之外。",
+    credit: "量子计算实验室",
     sortOrder: 6,
     likesCount: 0,
   },
@@ -571,8 +649,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 720,
     summary: "驻留日地 L2 点绘制百亿年三维星系图，为看不见的暗物质与暗能量“显影”。",
     detailDesc:
-      "欧空局（ESA）发射的空间望远镜驻留于距地球约 150 万公里的日地 L2 点，计划观测超过十亿个星系的三维分布与引力透镜畸变，帮助人类描绘宇宙暗物质与暗能量演进地图。",
-    credit: "影像来源：欧空局（ESA）",
+      "画面展示了欧几里得空间望远镜在深空背景中的飞行姿态，其遮阳盾背向太阳以保护光学与近红外巡天载荷免受热畸变影响。",
+    credit: "ESA（欧空局）",
     sortOrder: 7,
     likesCount: 0,
   },
@@ -586,8 +664,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 720,
     summary: "在失重与宇宙辐射环境中种下植物、观察细胞，为未来驻留月球与火星铺路。",
     detailDesc:
-      "通过在轨道培养箱内记录拟南芥、水稻等植物与人体细胞的生长变化，科研人员得以理解生命如何适应脱离地球引力的环境，为长期深空载人飞行的生命保障系统积累关键数据。",
-    credit: "影像来源：空间生命科学中心",
+      "在封闭且精准控温控湿的轨道培养单元内，科研人员利用人工光谱维持植物生长，并持续记录根茎伸展方向与细胞变化。",
+    credit: "空间生命科学中心",
     sortOrder: 8,
     likesCount: 0,
   },
@@ -601,8 +679,8 @@ export const INITIAL_SCIENCE_ITEMS: ScienceItem[] = [
     height: 720,
     summary: "把视觉语言大模型接上精密力控手指，让机器真正听懂人话并动手干活。",
     detailDesc:
-      "融合视觉语言动作模型（VLA）与高精度六维力矩传感，使机械臂不再只能死板重复预设轨迹，而能理解自然语言指令，在复杂非结构化环境里自主抓取、装配与协同。",
-    credit: "影像来源：具身智能实验室",
+      "多关节机械臂与灵巧末端执行器配合视觉传感器实时感知周围物体位置，能够依据自然语言任务指令完成精细抓取与装配操作。",
+    credit: "具身智能实验室",
     sortOrder: 9,
     likesCount: 0,
   },
@@ -729,66 +807,130 @@ export const BANNER_DETAILS: LightboxEntry[] = [
   {
     src: "/assets/home/鹰星云创生之柱.jpg",
     alt: "NASA 鹰星云创生之柱",
-    tag: "深空观测 · JWST 近红外",
+    tag: "JWST · 近红外影像",
     title: "鹰星云 · 创生之柱（M16）",
-    desc: "距地球约 6,500 光年。詹姆斯·韦伯空间望远镜用近红外相机（NIRCam）穿透厚重尘埃，拍清了柱体边缘正在引力坍缩成型的新生恒星与红色喷流，帮助天文学家精确测算恒星诞生速率。",
-    credit: "影像来源：美国宇航局（NASA） / 欧空局（ESA） / 加空局（CSA） / 太空望远镜科学研究所（STScI）",
+    shortCaption: "近红外镜头穿透尘埃柱，显现正在成型的新生恒星。",
+    desc: "这幅由詹姆斯·韦伯空间望远镜近红外相机（NIRCam）拍摄的影像，将巨蛇座鹰星云（M16）中心的三座星际气体与尘埃柱拉近眼前。半透明的柱体边缘散落着明亮的红色斑点，这些正是质量不断积聚、即将点亮的新生恒星。",
+    scienceNote:
+      "创生之柱距地球约 6,500 光年。相比哈勃的可见光视角，近红外波段能穿透厚重尘埃，让天文学家更准确地统计恒星诞生数量、评估喷流对分子云的侵蚀速度，从而还原恒星形成区域的演化周期。",
+    mission: "James Webb Space Telescope · NIRCam",
+    location: "巨蛇座 M16 · 距地约 6,500 光年",
+    date: "2022-10-19",
+    credit: "NASA, ESA, CSA, STScI",
   },
   {
     src: "/assets/home/近地轨道与蓝色地平线.jpg",
     alt: "近地轨道空间站与蓝色地球地平线",
-    tag: "载人航天 · 近地轨道",
-    title: "近地轨道 · 400 公里上空的蓝色地平线",
-    desc: "空间站以约 7.66 km/s 的速度绕地飞行，每 90 分钟一圈，航天员一昼夜会看到约 16 次日出日落。那道亮蓝色弧线，正是保护地球所有生命的稀薄大气层。",
-    credit: "影像来源：美国宇航局地球观测站（NASA Earth Observatory） / 国际空间站（ISS）",
+    tag: "ISS · 近地轨道",
+    title: "近地轨道 · 蓝色大气层弧线",
+    shortCaption: "距地表 400 公里的轨道视角，每 90 分钟经历一次昼夜交替。",
+    desc: "从国际空间站舷窗向外望去，地球表面覆盖着细腻的白色云带与深蓝海洋，一条明亮的淡蓝色弧线紧贴星球边缘向外逐渐消融进纯黑太空——那就是包裹着地球生命的稀薄大气层。",
+    scienceNote:
+      "空间站运行在约 400 公里高的近地轨道，以约 7.66 km/s（接近第一宇宙速度）的速度高速绕飞，每 90 分钟完成一圈公转。航天员每天可观测约 16 次日出日落，持续记录气溶胶、热带气旋与极光等地球环境变化。",
+    mission: "International Space Station（ISS）",
+    location: "近地轨道 · 高度约 400 km",
+    date: "2024-06-08",
+    credit: "NASA Earth Observatory, ISS",
   },
   {
     src: "/assets/home/科学计算超算集群.jpg",
     alt: "高性能超算集群与人工智能算力中心",
-    tag: "前沿算力 · AI 科学发现",
-    title: "科学计算集群 · 从原始星图到智能推理",
-    desc: "现代巡天望远镜每晚回传数 TB 甚至上百 TB 原始影像，单靠肉眼很难及时发现瞬变天体。大规模 GPU 超算与深度学习模型，让去噪、星系分类和引力波筛查快了上百倍。",
-    credit: "影像来源：科学计算与深空数据中心",
+    tag: "科学计算 · GPU 集群",
+    title: "深空巡天背后的算力集群",
+    shortCaption: "当望远镜每晚回传海量原始影像，AI 正替科学家筛选瞬变信号。",
+    desc: "整齐排列的高密度服务器机柜与高速光纤互联网络构成了现代科学计算的底层引擎，将来自地面射电阵列与空间望远镜的原始观测流转化为可检索、可验证的数字档案。",
+    scienceNote:
+      "以中国天眼 FAST 和新一代深空巡天项目为例，单日原始数据可达数十至数百 TB 级。依托 GPU 并行计算与深度学习筛选模型，科研团队可将脉冲星初筛与射频干扰剔除效率提升上百倍。",
+    mission: "科学超算与智能分析平台",
+    location: "地面数据中心 · 并行计算集群",
+    date: "2025",
+    credit: "科学计算与深空数据中心",
   },
 ];
 
 export const SPACE_HERO_DETAIL: LightboxEntry = {
   src: "/assets/home/韦伯空间望远镜.jpg",
   alt: "詹姆斯·韦伯空间望远镜",
-  tag: "深空观测 · JWST",
+  tag: "JWST · 空间望远镜",
   title: "詹姆斯·韦伯空间望远镜",
-  desc: "配备直径 6.5 米的 18 片镀金铍金属六边形主镜，运行于距地球约 150 万公里的日地拉格朗日 L2 点。靠 5 层网球场大小的遮阳板降温，它能穿过尘埃直击宇宙最早一批星系与系外行星大气。",
-  credit: "影像来源：美国宇航局（NASA） / 欧空局（ESA） / 加空局（CSA）",
+  shortCaption: "18 片镀金六边形主镜在日地 L2 点捕捉宇宙深处的微弱红光。",
+  desc: "画面展现了詹姆斯·韦伯空间望远镜标志性的主镜结构：18 片由轻质铍金属打磨并镀有极薄金层（约 100 纳米）的六边形子镜严丝合缝拼接成直径 6.5 米的聚光镜面，上方是三脚支架托起的次镜。",
+  scienceNote:
+    "黄金在红外波段的反射率极高。韦伯驻留于距地球约 150 万公里的日地拉格朗日 L2 点，依靠 5 层网球场大小的遮阳板把观测仪器降至极低温，得以穿透尘埃观测宇宙大爆炸后最早一批星系与系外行星大气光谱。",
+  mission: "James Webb Space Telescope（JWST）",
+  location: "日地拉格朗日 L2 点 · 距地 150 万 km",
+  date: "2021-12-25",
+  credit: "NASA, ESA, CSA",
 };
+
+export const SPACE_SECONDARY_DETAILS: LightboxEntry[] = [
+  {
+    src: "/assets/home/韦伯主镜展开延时.gif",
+    alt: "韦伯主镜展开延时",
+    tag: "JWST · 工程实拍",
+    title: "韦伯主镜侧翼展开测试",
+    shortCaption: "发射前在地面洁净室内完成的关键折叠展开与对准验证。",
+    desc: "这段连续延时记录了韦伯主镜两侧翼板在地面无尘洁净室内缓缓展开并锁定的过程。由于主镜直径高达 6.5 米，远超运载火箭整流罩宽度，它必须像折纸一样折叠升空后再在轨展开。",
+    scienceNote:
+      "每片子镜背面都装有 7 个高精度微电机（致动器），可在太空中以纳米级精度独立微调曲率与倾角，使 18 面镜片协同工作如同一面完美抛物面镜。",
+    mission: "JWST 地面总装测试 · GSFC",
+    location: "美国马里兰州戈达德航天中心",
+    date: "2020",
+    credit: "NASA / Goddard Space Flight Center",
+  },
+  {
+    src: "/assets/home/动态自转地球.svg",
+    alt: "SVG 动态自转地球与环绕卫星",
+    tag: "轨道示意图 · SVG 矢量",
+    title: "地球自转与近地卫星轨道",
+    shortCaption: "直观呈现地球自转与近地航天器绕飞的相对几何关系。",
+    desc: "这是一幅实时缩放无锯齿的矢量轨道示意图，展示了地球与沿倾斜轨道持续运行的近地卫星之间的位置关系，可用于理解空间站、气象卫星与导航星座的覆盖原理。",
+    scienceNote:
+      "地球平均半径约 6,371 km，恒星日自转周期约 23 小时 56 分 4 秒。航天器在约 400 km 近地轨道维持稳定圆周绕飞所需的线速度约为 7.66–7.9 km/s。",
+    mission: "未知象限交互矢量图示",
+    location: "地球平均半径 6,371 km",
+    date: "2026",
+    credit: "未知象限（xquadrant）",
+  },
+];
 
 export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy", NasaItem[]> = {
   webb: [
     {
       id: "nasa-fb-webb-1",
       src: "/assets/home/鹰星云创生之柱.jpg",
-      title: "鹰星云 · 创生之柱",
-      desc: "韦伯望远镜近红外视角下的 M16 鹰星云，距离地球约 6,500 光年，新生恒星正破云而出。",
+      title: "鹰星云 · 创生之柱（M16）",
+      desc: "近红外相机穿透星际气体与尘埃柱，清晰展现柱体边缘正在引力坍缩成型的新生恒星与红色喷流。",
+      scienceNote: "目标距地球约 6,500 光年，属于巨蛇座活跃恒星形成区。",
+      mission: "James Webb Space Telescope · NIRCam",
+      location: "巨蛇座 M16 · 约 6,500 光年",
       tag: "精选馆藏 · JWST",
       date: "2022-10-19",
-      credit: "NASA / ESA / CSA / STScI",
+      credit: "NASA, ESA, CSA, STScI",
     },
     {
       id: "nasa-fb-webb-2",
-      src: "/assets/home/韦伯空间望远镜.jpg",
-      title: "韦伯镀金主镜总装",
-      desc: "18 片六边形镀金铍金属镜片在洁净室完成校准，薄金涂层专为反射红外光设计。",
-      tag: "精选馆藏 · 航天器",
-      date: "2021-12-25",
-      credit: "NASA / JWST",
-    },
-    {
-      id: "nasa-fb-webb-3",
       src: "/assets/images/欧几里得暗宇宙探测器.jpg",
       title: "欧几里得暗宇宙巡天",
-      desc: "同驻日地 L2 点的深空望远镜，测绘十亿星系三维分布以揭示暗物质与暗能量。",
+      desc: "与韦伯同样驻留日地拉格朗日 L2 点的深空空间望远镜，通过宽视场红外与可见光载荷绘制星系分布。",
+      scienceNote: "计划观测超过十亿个星系的三维形态，揭示暗物质与暗能量演进。",
+      mission: "ESA Euclid Space Telescope",
+      location: "日地 L2 点 · 距地 150 万 km",
       tag: "精选馆藏 · 深空巡天",
       date: "2023-07-01",
       credit: "ESA",
+    },
+    {
+      id: "nasa-fb-webb-3",
+      src: "/assets/home/近地轨道与蓝色地平线.jpg",
+      title: "蓝色地平线与地球大气",
+      desc: "从约 400 公里近地轨道俯瞰地球稀薄大气弧线，展现人类观测太阳系与深空的出发点。",
+      scienceNote: "空间站每 90 分钟完成一圈绕飞，持续提供地球气候与空间环境参考数据。",
+      mission: "International Space Station（ISS）",
+      location: "近地轨道 · 约 400 km",
+      tag: "精选馆藏 · 近地轨道",
+      date: "2024-06-08",
+      credit: "NASA Earth Observatory, ISS",
     },
   ],
   mars: [
@@ -796,16 +938,22 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       id: "nasa-fb-mars-1",
       src: "/assets/images/火星自动巡视器.jpg",
       title: "火星巡视器自主行进",
-      desc: "借助立体视觉与 AutoNav 避障算法，火星车在古老河床地貌上自主规划行驶路径。",
+      desc: "巡视器在布满砾石的古老河床地貌上行驶，立体导航相机正实时扫描前方地形障碍。",
+      scienceNote: "截至 2026 年 10 月，毅力号累计行驶 45.22 km 刷新纪录，超 90% 由 AutoNav 自主完成。",
+      mission: "Mars Perseverance Rover · AutoNav",
+      location: "火星杰泽罗陨石坑",
       tag: "精选馆藏 · 火星探测",
       date: "2026-10-11",
-      credit: "NASA / JPL-Caltech",
+      credit: "NASA, JPL-Caltech",
     },
     {
       id: "nasa-fb-mars-2",
       src: "/assets/lab/深空测控天线.jpg",
       title: "地火深空测控链路",
-      desc: "火星近距单程通信仍需 4 分多钟，地面巨型天线阵列负责接收遥远回波与图像数据。",
+      desc: "巨型抛物面天线群朝向火星方向，承担微弱无线电指令上行与高清影像下行中继任务。",
+      scienceNote: "火星近距单程光时仍需 4 分 20 秒，因此巡视器必须具备机载自主决策能力。",
+      mission: "Deep Space Network（DSN）",
+      location: "地球 ↔ 火星测控链路",
       tag: "精选馆藏 · 深空测控",
       date: "2024-03-14",
       credit: "深空测控网络",
@@ -814,7 +962,10 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       id: "nasa-fb-mars-3",
       src: "/assets/lab/空间生命科学实验.jpg",
       title: "地外生存与植物实验",
-      desc: "研究低重力与辐射环境下的植物培养与细胞代谢，为长期地外驻留累积经验。",
+      desc: "轨道培养舱内借助人工光谱开展植物培育观测，研究失重与辐射环境下的生长变化。",
+      scienceNote: "为未来长期月球基地与载人火星探索的受控生态生保系统积累关键经验。",
+      mission: "空间生命科学实验柜",
+      location: "近地轨道实验舱",
       tag: "精选馆藏 · 生命科学",
       date: "2024-08-05",
       credit: "空间生命科学中心",
@@ -825,16 +976,22 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       id: "nasa-fb-earth-1",
       src: "/assets/home/近地轨道与蓝色地平线.jpg",
       title: "近地轨道蓝色地平线",
-      desc: "从约 400 公里轨道俯瞰地球稀薄大气弧线，每 90 分钟完成一圈昼夜交替。",
+      desc: "从约 400 公里轨道俯瞰地球稀薄大气弧线，白昼云带与深邃太空在此交界。",
+      scienceNote: "空间站以约 7.66 km/s 速度绕地飞行，每天经历约 16 次日出日落。",
+      mission: "International Space Station（ISS）",
+      location: "近地轨道 · 约 400 km",
       tag: "精选馆藏 · 近地轨道",
       date: "2024-06-08",
-      credit: "NASA Earth Observatory",
+      credit: "NASA Earth Observatory, ISS",
     },
     {
       id: "nasa-fb-earth-2",
       src: "/assets/home/中国天宫空间站全景.jpg",
       title: "中国天宫空间站全景",
       desc: "神舟飞船绕飞拍下的“T”字构型天宫空间站，背景是蔚蓝的地球云层与地平线。",
+      scienceNote: "天和核心舱与问天、梦天实验舱长期支撑微重力物理与生命科学实验。",
+      mission: "中国天宫空间站 · 神舟绕飞相机",
+      location: "近地轨道 · 约 390–400 km",
       tag: "精选馆藏 · 中国航天",
       date: "2023-10-26",
       credit: "CMSE",
@@ -843,7 +1000,10 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       id: "nasa-fb-earth-3",
       src: "/assets/lab/微重力物理实验.jpg",
       title: "轨道舱内微重力物理",
-      desc: "浮力对流消失后，液体和火焰呈现与地面截然不同的球形对称物理现象。",
+      desc: "失重环境下浮力对流消失，火焰与液滴不再受重力拉伸而呈现球形对称。",
+      scienceNote: "帮助科学家剔除地面重力干扰，精确研究流体表面张力与燃烧机理。",
+      mission: "空间站微重力实验柜",
+      location: "近地轨道微重力环境",
       tag: "精选馆藏 · 空间实验",
       date: "2024-04-12",
       credit: "空间站科学实验档案",
@@ -855,15 +1015,21 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       src: "/assets/home/鹰星云创生之柱.jpg",
       title: "银河系内恒星摇篮",
       desc: "巨蛇座方向绵延数光年的分子云尘埃柱，是研究恒星诞生环境的经典地标。",
+      scienceNote: "近红外成像可穿透尘埃揭示内部新形成的年轻恒星与喷流结构。",
+      mission: "James Webb Space Telescope · NIRCam",
+      location: "银河系 · 巨蛇座 M16",
       tag: "精选馆藏 · 深空星云",
       date: "2022-10-19",
-      credit: "NASA / ESA / CSA / STScI",
+      credit: "NASA, ESA, CSA, STScI",
     },
     {
       id: "nasa-fb-gal-2",
       src: "/assets/images/欧几里得暗宇宙探测器.jpg",
       title: "绘制三维星系宇宙网",
-      desc: "通过数以亿计星系的微弱引力透镜畸变，反推看不见的宇宙大尺度暗物质骨架。",
+      desc: "空间望远镜在日地 L2 点开展宽视场巡天，记录数以亿计星系的空间分布与引力畸变。",
+      scienceNote: "用于反推宇宙大尺度暗物质骨架与暗能量加速膨胀规律。",
+      mission: "ESA Euclid Space Telescope",
+      location: "日地 L2 点 · 河外深空场",
       tag: "精选馆藏 · 宇宙学",
       date: "2023-11-07",
       credit: "ESA",
@@ -872,7 +1038,10 @@ export const NASA_FALLBACK_BY_TOPIC: Record<"webb" | "mars" | "earth" | "galaxy"
       id: "nasa-fb-gal-3",
       src: "/assets/home/科学计算超算集群.jpg",
       title: "巡天海量星图计算",
-      desc: "现代深空巡天依赖高性能超算与神经网络对海量星系影像完成自动分类与去噪。",
+      desc: "高密度 GPU 超算集群负责对望远镜回传的 TB 级原始星图完成自动去噪、配准与分类。",
+      scienceNote: "深度学习已显著提升瞬变天体、星系形态与快速射电暴的筛查速度。",
+      mission: "科学超算与智能分析平台",
+      location: "地面数据中心",
       tag: "精选馆藏 · 科学计算",
       date: "2025-02-18",
       credit: "科学计算与深空数据中心",
