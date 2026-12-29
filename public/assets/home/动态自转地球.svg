@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+  <defs>
+    <!-- 深空背景微弱星云暗渐变 -->
+    <radialGradient id="spaceBg" cx="35%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#0d1526"/>
+      <stop offset="55%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#030408"/>
+    </radialGradient>
+
+    <!-- 深海基底：受左侧太阳光照亮 -->
+    <radialGradient id="oceanBase" cx="34%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#2c73b8"/>
+      <stop offset="32%" stop-color="#174a85"/>
+      <stop offset="68%" stop-color="#0c2852"/>
+      <stop offset="100%" stop-color="#040d1e"/>
+    </radialGradient>
+
+    <!-- 太阳直射洋面微弱镜面反光 -->
+    <radialGradient id="sunGlint" cx="31%" cy="33%" r="28%">
+      <stop offset="0%" stop-color="#b8e2ff" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#6bb5f0" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#6bb5f0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 大气外层瑞利散射蓝晕（柔和渐变，无硬环边缘） -->
+    <radialGradient id="atmoOuter" cx="46%" cy="48%" r="54%">
+      <stop offset="65%" stop-color="#4ea4ff" stop-opacity="0.28"/>
+      <stop offset="78%" stop-color="#5db4ff" stop-opacity="0.16"/>
+      <stop offset="90%" stop-color="#2c7be5" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2c7be5" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 地球边缘内侧薄大气蓝边（Rim Light） -->
+    <radialGradient id="atmoRim" cx="45%" cy="45%" r="52%">
+      <stop offset="80%" stop-color="#7cc4ff" stop-opacity="0"/>
+      <stop offset="94%" stop-color="#7cc4ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#bfe3ff" stop-opacity="0.65"/>
+    </radialGradient>
+
+    <!-- 昼夜晨昏线阴影（左侧受光、右侧入夜） -->
+    <radialGradient id="terminator" cx="28%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#020612" stop-opacity="0.08"/>
+      <stop offset="76%" stop-color="#020510" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#010308" stop-opacity="0.90"/>
+    </radialGradient>
+
+    <!-- 地球球体裁切蒙版 -->
+    <clipPath id="globeClip">
+      <circle cx="240" cy="110" r="72"/>
+    </clipPath>
+
+    <!-- 右侧夜半球区域裁切，用于显示微弱城市夜光 -->
+    <clipPath id="nightClip">
+      <path d="M248,38 A72,72 0 0,1 248,182 C266,158 266,62 248,38 Z"/>
+    </clipPath>
+
+    <!-- 大陆群组（周期宽度 288px，左右各一份实现无缝自转循环） -->
+    <g id="continents">
+      <!-- 欧亚大陆 -->
+      <path d="M168,66 C178,56 198,53 218,57 C236,60 250,65 262,74 C268,80 264,90 254,95 C244,100 236,108 228,105 C220,101 215,92 204,92 C194,92 184,96 176,90 C168,84 162,74 168,66 Z" fill="#3a6b4c"/>
+      <!-- 欧亚内陆高原与干旱带微色差 -->
+      <path d="M192,69 C205,66 222,68 234,76 C238,81 232,87 222,87 C210,87 196,82 192,69 Z" fill="#6f7a52" opacity="0.72"/>
+      <!-- 阿拉伯与非洲大陆 -->
+      <path d="M166,96 C176,93 189,98 195,108 C200,118 194,132 186,144 C180,152 172,150 168,140 C164,129 158,120 158,109 C158,102 161,98 166,96 Z" fill="#46704e"/>
+      <!-- 撒哈拉沙漠暖沙色 -->
+      <path d="M162,102 C173,99 185,102 190,110 C186,116 172,117 161,112 Z" fill="#9c8a62" opacity="0.78"/>
+      <!-- 印度次大陆与东南亚岛弧 -->
+      <path d="M225,98 C231,102 232,112 227,118 C222,115 220,106 225,98 Z" fill="#3f6e4b"/>
+      <path d="M246,112 C254,110 261,115 258,120 C252,122 245,118 246,112 Z" fill="#3b6b4a"/>
+      <!-- 大洋洲 -->
+      <path d="M254,132 C264,128 276,133 278,142 C279,150 269,155 258,152 C250,149 248,137 254,132 Z" fill="#7c7352"/>
+      <!-- 北美洲 -->
+      <path d="M58,64 C72,56 94,58 106,68 C114,76 108,88 96,95 C88,100 84,107 78,106 C72,104 68,94 60,88 C52,82 49,71 58,64 Z" fill="#3d6c4d"/>
+      <path d="M68,72 C80,70 92,74 96,82 C90,88 76,88 68,82 Z" fill="#6d7854" opacity="0.65"/>
+      <!-- 格陵兰冰盖 -->
+      <path d="M116,49 C126,47 136,51 134,58 C129,63 118,62 114,56 C112,53 113,50 116,49 Z" fill="#cddae6" opacity="0.82"/>
+      <!-- 南美洲 -->
+      <path d="M88,109 C98,107 110,115 113,126 C116,138 106,154 96,162 C90,164 87,154 87,143 C87,132 80,122 83,114 C84,111 86,109 88,109 Z" fill="#356647"/>
+      <!-- 极地冰盖 -->
+      <ellipse cx="144" cy="40" rx="80" ry="7" fill="#dce8f2" opacity="0.58"/>
+      <ellipse cx="144" cy="180" rx="76" ry="8" fill="#dce8f2" opacity="0.65"/>
+    </g>
+
+    <!-- 高空半透明云带（与陆地略微差速漂移，增强立体真实感） -->
+    <g id="cloudLayer" fill="#e8f3ff">
+      <path d="M64,74 C82,69 104,72 118,79 C104,84 80,82 64,74 Z" opacity="0.30"/>
+      <path d="M132,96 C158,90 188,94 204,104 C184,109 152,106 132,96 Z" opacity="0.26"/>
+      <path d="M214,68 C236,63 262,67 278,75 C258,80 232,77 214,68 Z" opacity="0.28"/>
+      <path d="M88,132 C116,127 146,132 162,140 C140,145 110,141 88,132 Z" opacity="0.24"/>
+      <path d="M196,138 C224,132 252,136 270,145 C248,150 218,147 196,138 Z" opacity="0.25"/>
+      <ellipse cx="176" cy="118" rx="18" ry="4" opacity="0.22"/>
+      <ellipse cx="110" cy="60" rx="22" ry="3.5" opacity="0.24"/>
+    </g>
+  </defs>
+
+  <!-- 1. 深空背景 -->
+  <rect width="480" height="220" fill="url(#spaceBg)"/>
+
+  <!-- 2. 疏密有致的真实星场（不同亮度与色温） -->
+  <g>
+    <circle cx="32" cy="28" r="1.1" fill="#ffffff" opacity="0.85"/>
+    <circle cx="68" cy="54" r="0.7" fill="#cfe4ff" opacity="0.55"/>
+    <circle cx="104" cy="22" r="0.9" fill="#ffe9cc" opacity="0.7"/>
+    <circle cx="138" cy="46" r="0.6" fill="#ffffff" opacity="0.45"/>
+    <circle cx="46" cy="126" r="0.8" fill="#ffffff" opacity="0.6"/>
+    <circle cx="84" cy="176" r="1.2" fill="#d9ecff" opacity="0.8"/>
+    <circle cx="122" cy="196" r="0.7" fill="#ffffff" opacity="0.5"/>
+    <circle cx="18" cy="188" r="0.6" fill="#ffffff" opacity="0.4"/>
+    <circle cx="352" cy="26" r="1.0" fill="#ffffff" opacity="0.75"/>
+    <circle cx="394" cy="44" r="0.7" fill="#cfe4ff" opacity="0.6"/>
+    <circle cx="446" cy="30" r="1.2" fill="#fff2d9" opacity="0.85"/>
+    <circle cx="418" cy="88" r="0.6" fill="#ffffff" opacity="0.5"/>
+    <circle cx="458" cy="134" r="0.9" fill="#ffffff" opacity="0.65"/>
+    <circle cx="378" cy="178" r="0.8" fill="#d9ecff" opacity="0.55"/>
+    <circle cx="428" cy="194" r="1.1" fill="#ffffff" opacity="0.75"/>
+    <circle cx="332" cy="202" r="0.6" fill="#ffffff" opacity="0.45"/>
+    <circle cx="298" cy="18" r="0.7" fill="#ffffff" opacity="0.5"/>
+    <circle cx="186" cy="14" r="0.6" fill="#cfe4ff" opacity="0.45"/>
+  </g>
+
+  <!-- 3. 卫星轨道后半段（被地球球体遮挡，形成真实空间纵深） -->
+  <path d="M114,132 A132,32 -14 0,1 366,88" fill="none" stroke="#8ec5ff" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- 4. 外层大气散射光晕 -->
+  <circle cx="240" cy="110" r="90" fill="url(#atmoOuter)"/>
+
+  <!-- 5. 地球本体（海洋 + 自转大陆 + 差速云层 + 太阳反光 + 昼夜晨昏线 + 夜侧灯火） -->
+  <g clip-path="url(#globeClip)">
+    <!-- 海洋 -->
+    <circle cx="240" cy="110" r="72" fill="url(#oceanBase)"/>
+
+    <!-- 无缝自转大陆（288px 周期，22 秒匀速平稳自转） -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-288 0" dur="22s" repeatCount="indefinite"/>
+      <use href="#continents" x="0" y="0"/>
+      <use href="#continents" x="288" y="0"/>
+    </g>
+
+    <!-- 差速漂移云层（17 秒周期，营造大气流动立体感） -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-288 0" dur="17s" repeatCount="indefinite"/>
+      <use href="#cloudLayer" x="0" y="0"/>
+      <use href="#cloudLayer" x="288" y="0"/>
+    </g>
+
+    <!-- 太阳直射海面柔和高光 -->
+    <circle cx="240" cy="110" r="72" fill="url(#sunGlint)"/>
+
+    <!-- 昼夜明暗交界线阴影 -->
+    <circle cx="240" cy="110" r="72" fill="url(#terminator)"/>
+
+    <!-- 夜半球微弱城市灯火点 -->
+    <g clip-path="url(#nightClip)" fill="#ffd88a">
+      <circle cx="274" cy="88" r="0.9" opacity="0.7"/>
+      <circle cx="279" cy="91" r="0.7" opacity="0.55"/>
+      <circle cx="286" cy="98" r="1.0" opacity="0.75"/>
+      <circle cx="292" cy="103" r="0.7" opacity="0.6"/>
+      <circle cx="278" cy="112" r="0.8" opacity="0.65"/>
+      <circle cx="288" cy="122" r="0.9" opacity="0.6"/>
+      <circle cx="270" cy="128" r="0.7" opacity="0.5"/>
+      <circle cx="296" cy="115" r="0.8" opacity="0.65"/>
+    </g>
+
+    <!-- 内侧薄大气蓝色边缘光 -->
+    <circle cx="240" cy="110" r="72" fill="url(#atmoRim)"/>
+  </g>
+
+  <!-- 6. 卫星轨道前半段（从地球前方倾斜掠过）与环绕卫星 -->
+  <path d="M366,88 A132,32 -14 0,1 114,132" fill="none" stroke="#b5dcff" stroke-opacity="0.45" stroke-width="1.1"/>
+  <g>
+    <circle r="3.2" fill="#ffffff"/>
+    <circle r="6.5" fill="#8ec5ff" opacity="0.3"/>
+    <animateMotion dur="9s" repeatCount="indefinite" path="M366,88 A132,32 -14 0,1 114,132 A132,32 -14 0,1 366,88"/>
+  </g>
+</svg>

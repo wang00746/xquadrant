@@ -1,0 +1,680 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import BezierEasing from "bezier-easing";
+import { AnimatePresence } from "motion/react";
+import { Star } from "lucide-react";
+import { COMMS_TARGETS, LAB_PLANETS, type ScienceCategory, type ScienceItem } from "@/lib/seed-data";
+import { useApp } from "@/components/providers/AppProvider";
+import { BlurText } from "@/components/motion/BlurText";
+import { MotionNumber } from "@/components/motion/MotionNumber";
+import { SpringTabs } from "@/components/motion/SpringTabs";
+import { SpotlightCard } from "@/components/motion/SpotlightCard";
+import { AnimatedLikeButton } from "@/components/motion/AnimatedLikeButton";
+import { BookmarkNav } from "@/components/layout/BookmarkNav";
+
+const BEAM_EASE = BezierEasing(0.28, 0.08, 0.22, 1);
+
+const LAB_CATEGORIES = [
+  { key: "all" as const, label: "全部" },
+  { key: "space" as const, label: "航天探索" },
+  { key: "experiment" as const, label: "空间实验" },
+  { key: "compute" as const, label: "前沿算力" },
+];
+
+type CommsKey = keyof typeof COMMS_TARGETS;
+
+const COMMS_OPTIONS: Array<{ key: CommsKey; label: string }> = [
+  { key: "moon", label: "月球" },
+  { key: "mars", label: "火星（近距）" },
+  { key: "jupiter", label: "木星" },
+  { key: "pluto", label: "冥王星" },
+  { key: "voyager", label: "旅行者 1 号" },
+  { key: "proxima", label: "比邻星" },
+];
+
+export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
+  const { favorites, likedKeys, toggleFavorite, toggleLike, openLightbox } = useApp();
+  const favIds = new Set(favorites.map((f) => f.id));
+
+  // 科学影像数据库列表
+  const [items, setItems] = useState<ScienceItem[]>(initialItems);
+  const [category, setCategory] = useState<"all" | ScienceCategory>("all");
+  const [keyword, setKeyword] = useState("");
+
+  const filtered = items.filter((it) => {
+    const matchCat = category === "all" || it.category === category;
+    const kw = keyword.trim().toLowerCase();
+    const matchKw =
+      !kw ||
+      it.title.toLowerCase().includes(kw) ||
+      it.tag.toLowerCase().includes(kw) ||
+      it.summary.toLowerCase().includes(kw);
+    return matchCat && matchKw;
+  });
+
+  const handleLikeScience = async (id: string) => {
+    const res = await toggleLike("science", id);
+    if (!res) return;
+    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, likesCount: res.count } : it)));
+  };
+
+  // 互动实验一：6 大天体体重与弹跳（严格保持输入框初始为空）
+  const [weightInput, setWeightInput] = useState("");
+  const [calcWeight, setCalcWeight] = useState<number | null>(null);
+  const [weightTip, setWeightTip] = useState("请输入大于 0 的体重数值。");
+  const maxG = Math.max(...LAB_PLANETS.map((p) => p.g));
+
+  const runWeightCalc = () => {
+    const w = parseFloat(weightInput.trim());
+    if (Number.isNaN(w) || w <= 0) {
+      setCalcWeight(null);
+      setWeightTip("请输入大于 0 的体重数值。");
+      return;
+    }
+    setCalcWeight(w);
+    setWeightTip("");
+  };
+
+  // 互动实验二：深空光速通信模拟器（原装 bezier-easing 驱动，支持任意连点打断）
+  const [commsKey, setCommsKey] = useState<CommsKey>("moon");
+  const [commsStatus, setCommsStatus] = useState("READY · 点击「发射脉冲信号」模拟一次往返确认");
+  const linkPathRef = useRef<SVGPathElement | null>(null);
+  const pulseDotRef = useRef<SVGCircleElement | null>(null);
+  const pulseGlowRef = useRef<SVGCircleElement | null>(null);
+  const targetPingRef = useRef<SVGCircleElement | null>(null);
+  const commsRafRef = useRef<number | null>(null);
+  const pingRafRef = useRef<number | null>(null);
+
+  const stopComms = () => {
+    if (commsRafRef.current !== null) {
+      cancelAnimationFrame(commsRafRef.current);
+      commsRafRef.current = null;
+    }
+    if (pingRafRef.current !== null) {
+      cancelAnimationFrame(pingRafRef.current);
+      pingRafRef.current = null;
+    }
+    pulseDotRef.current?.setAttribute("opacity", "0");
+    pulseGlowRef.current?.setAttribute("opacity", "0");
+    if (targetPingRef.current) {
+      targetPingRef.current.setAttribute("opacity", "0");
+      targetPingRef.current.setAttribute("r", "22");
+    }
+  };
+
+  const fireComms = () => {
+    stopComms();
+    const data = COMMS_TARGETS[commsKey];
+    const pathEl = linkPathRef.current;
+    const dot = pulseDotRef.current;
+    const glow = pulseGlowRef.current;
+    if (!pathEl || !dot || !glow) return;
+
+    const totalLen = pathEl.getTotalLength();
+    const durationMs = data.dur * 1000;
+    const startTime = performance.now();
+    let returned = false;
+
+    dot.setAttribute("fill", "#2dd4bf");
+    glow.setAttribute("fill", "#2dd4bf");
+    dot.setAttribute("opacity", "1");
+    glow.setAttribute("opacity", "0.28");
+    setCommsStatus(`TRANSMITTING · 去程光束飞往 ${data.name}...`);
+
+    const triggerPing = () => {
+      const ping = targetPingRef.current;
+      if (!ping) return;
+      ping.setAttribute("stroke", data.color);
+      const p0 = performance.now();
+      const pTick = (now: number) => {
+        const p = Math.min((now - p0) / 550, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        ping.setAttribute("r", (22 + eased * 24).toFixed(1));
+        ping.setAttribute("opacity", ((1 - p) * 0.85).toFixed(2));
+        if (p < 1) pingRafRef.current = requestAnimationFrame(pTick);
+        else {
+          pingRafRef.current = null;
+          ping.setAttribute("opacity", "0");
+        }
+      };
+      pingRafRef.current = requestAnimationFrame(pTick);
+    };
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / durationMs, 1);
+      let ratio: number;
+      if (progress <= 0.5) {
+        ratio = BEAM_EASE(progress / 0.5);
+      } else {
+        if (!returned) {
+          returned = true;
+          dot.setAttribute("fill", "#58a6ff");
+          glow.setAttribute("fill", "#58a6ff");
+          setCommsStatus("ECHO RETURNING · 收到回波，正在传回地球...");
+          triggerPing();
+        }
+        ratio = 1 - BEAM_EASE((progress - 0.5) / 0.5);
+      }
+      const pt = pathEl.getPointAtLength(ratio * totalLen);
+      dot.setAttribute("cx", pt.x.toFixed(1));
+      dot.setAttribute("cy", pt.y.toFixed(1));
+      glow.setAttribute("cx", pt.x.toFixed(1));
+      glow.setAttribute("cy", pt.y.toFixed(1));
+
+      if (progress < 1) {
+        commsRafRef.current = requestAnimationFrame(tick);
+      } else {
+        commsRafRef.current = null;
+        dot.setAttribute("opacity", "0");
+        glow.setAttribute("opacity", "0");
+        setCommsStatus(`ACK RECEIVED · 真实往返需耗时 ${data.roundTrip}`);
+      }
+    };
+
+    commsRafRef.current = requestAnimationFrame(tick);
+  };
+
+  useEffect(() => () => stopComms(), []);
+
+  // 互动实验三：第一与第二宇宙速度发射台
+  const [velocity, setVelocity] = useState(7.9);
+  const velocityPathRef = useRef<SVGPathElement | null>(null);
+  const probeRef = useRef<SVGCircleElement | null>(null);
+
+  let orbitD = "M 210 78 A 52 52 0 1 1 209.9 78";
+  let orbitStroke = "#2dd4bf";
+  let orbitTitle = "稳定近地圆轨道（第一宇宙速度 ≈ 7.9 km/s）";
+  let orbitDesc = "刚好抵消地球引力下坠，探测器将以约 90 分钟周期持续绕地球做近似圆周飞行——这正是空间站与近地卫星的运行区间。";
+
+  if (velocity < 7.8) {
+    const reach = Math.min(1, (velocity - 4.0) / 3.8);
+    const endX = 210 + 48 + reach * 22;
+    const endY = 92 + (1 - reach) * 16;
+    orbitD = `M 210 78 Q ${(246 + reach * 34).toFixed(1)} ${(72 - reach * 12).toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+    orbitStroke = "#f5b971";
+    orbitTitle = "亚轨道弹道 · 坠回地球表面";
+    orbitDesc = "速度低于第一宇宙速度（7.9 km/s），向心加速度不足以维持绕飞，探测器飞行一段弧线后会在引力作用下落回地表。";
+  } else if (velocity > 8.2 && velocity < 11.2) {
+    const rx = 56 + ((velocity - 8.2) / 3.0) * 105;
+    const ry = 54 + ((velocity - 8.2) / 3.0) * 58;
+    orbitD = `M 210 78 A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 1 209.9 78`;
+    orbitStroke = "#58a6ff";
+    orbitTitle = "高能椭圆转移轨道（7.9 — 11.2 km/s）";
+    orbitDesc = "远地点高度随速度急剧拉伸，可用于发射地球同步轨道卫星、中继星，或通过霍曼转移进入地月通道。";
+  } else if (velocity >= 11.2) {
+    const curve = Math.max(24, 96 - (velocity - 11.2) * 26);
+    orbitD = `M 210 78 Q ${(280 + (velocity - 11.2) * 16).toFixed(1)} ${curve.toFixed(1)} 410 ${Math.max(16, 48 - (velocity - 11.2) * 12).toFixed(1)}`;
+    orbitStroke = "#2dd4bf";
+    orbitTitle = "地球逃逸轨道（第二宇宙速度 ≥ 11.2 km/s）";
+    orbitDesc = "动能已大于地球引力势能，探测器将永久摆脱地球引力束缚，驶向火星、木星等深空行星际空间！";
+  }
+
+  useEffect(() => {
+    const pathEl = velocityPathRef.current;
+    const probe = probeRef.current;
+    if (!pathEl || !probe) return;
+    let rafId = 0;
+    const start = performance.now();
+    const cycleMs = velocity < 7.8 ? 2200 : velocity < 11.2 ? 3200 : 2400;
+    const loop = (now: number) => {
+      const len = pathEl.getTotalLength();
+      if (len > 0) {
+        const p = ((now - start) % cycleMs) / cycleMs;
+        const pt = pathEl.getPointAtLength(p * len);
+        probe.setAttribute("cx", pt.x.toFixed(1));
+        probe.setAttribute("cy", pt.y.toFixed(1));
+      }
+      rafId = requestAnimationFrame(loop);
+    };
+    rafId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(rafId);
+  }, [velocity, orbitD]);
+
+  const currentComms = COMMS_TARGETS[commsKey];
+
+  return (
+    <main className="mx-auto w-full max-w-[1080px] px-5 py-7">
+      <section className="uq-panel mb-6 bg-gradient-to-br from-[#10192a]/92 to-[#0e131e]/92 px-7 py-7 sm:px-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/[0.09] px-3 py-1 font-mono text-xs tracking-wider text-[#2dd4bf]">
+          SCIENCE LAB · INTERACTIVE SIMULATOR
+        </div>
+        <BlurText text="科学展厅 · 太空影像与互动实验" className="mb-2 text-[28px] font-bold text-[#f5f7fb]" />
+        <p className="max-w-[780px] text-[14.5px] text-[#98a6be]">
+          汇集中国天宫空间站在轨实拍、数据库驱动的可点赞宇宙影像库、6 大天体星球重力实验、bezier-easing 光速通信模拟器与前沿 AI 实测视频。
+        </p>
+      </section>
+
+      {/* 天宫实拍 */}
+      <SpotlightCard className="mb-6 flex flex-col overflow-hidden rounded-[20px] border border-[#8ab4ff]/15 bg-[#0f1520] shadow-[0_10px_30px_rgba(0,0,0,0.34)] md:flex-row">
+        <div id="orbit-section" className="min-h-[230px] w-full shrink-0 bg-[#090d14] md:w-[44%]">
+          <video
+            src="/assets/home/天宫空间站在轨实拍.mp4"
+            poster="/assets/home/天宫空间站封面.jpg"
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
+          <span className="mb-2.5 inline-block self-start rounded-full border border-[#2dd4bf]/25 bg-[#2dd4bf]/10 px-2.5 py-0.5 text-xs font-bold text-[#2dd4bf]">
+            中国天宫 · 在轨实验环境
+          </span>
+          <h3 className="mb-2.5 text-xl font-bold text-[#f5f7fb]">微重力下的国家太空实验室</h3>
+          <p className="mb-4 text-sm leading-7 text-[#98a6be]">
+            中国天宫空间站运行于约 400 公里近地轨道，每 90 分钟绕地球飞行一圈。在核心舱与实验舱持续失重环境中，航天员开展地面难以复现的物理与生命科学实验。
+          </p>
+          <Link
+            href="/chronicle#radar-section"
+            className="inline-flex self-start rounded-full border border-[#8ab4ff]/25 bg-[#8ab4ff]/[0.06] px-4 py-1.5 text-[13px] font-bold text-[#d8e0ee] no-underline hover:bg-[#8ab4ff]/15"
+          >
+            打开 ISS 实时在轨遥测雷达 →
+          </Link>
+        </div>
+      </SpotlightCard>
+
+      {/* 宇宙与前沿科技影像 */}
+      <section id="gallery-section" className="uq-panel mb-6 p-6 sm:p-8">
+        <div className="mb-4">
+          <h2 className="text-xl font-bold text-[#f5f7fb]">宇宙与前沿科技影像</h2>
+          <p className="text-[13px] text-[#98a6be]">数据来自后端数据库，支持分类与关键词检索、点赞热度同步、高清大图灯箱与云端收藏</p>
+        </div>
+
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <SpringTabs layoutId="lab-cat-tabs" options={LAB_CATEGORIES} value={category} onChange={setCategory} />
+          <input
+            id="labSearchInput"
+            type="text"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder="输入关键词搜索影像..."
+            className="min-w-[180px] flex-1 max-w-[260px] rounded-full border border-[#8ab4ff]/20 bg-[#090d14] px-3.5 py-2 text-[13.5px] text-[#f5f7fb] outline-none placeholder:text-[#677792] focus:border-[#8ab4ff]"
+          />
+          <span className="ml-auto font-mono text-[13px] text-[#8696b0]">
+            当前显示 {filtered.length} / {items.length} 项
+          </span>
+        </div>
+
+        {filtered.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[#8696b0]">没有找到匹配的影像，请更换关键词或切换分类。</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((it, idx) => {
+                const isFav = favIds.has(it.id);
+                const isLiked = likedKeys.has(`science:${it.id}`);
+                return (
+                  <SpotlightCard
+                    key={it.id}
+                    layout
+                    role="button"
+                    tabIndex={0}
+                    onClick={() =>
+                      openLightbox(
+                        filtered.map((x) => ({
+                          src: x.src,
+                          tag: x.tag,
+                          title: x.title,
+                          desc: x.detailDesc,
+                          credit: x.credit,
+                        })),
+                        idx
+                      )
+                    }
+                    className="flex cursor-pointer flex-col rounded-[20px] border border-white/[0.09] bg-[#151c29] transition-all hover:-translate-y-0.5 hover:border-[#8ab4ff]/35"
+                  >
+                    <div className="h-[170px] w-full overflow-hidden bg-[#090d14]">
+                      <img src={it.src} alt={it.title} className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <span className="mb-2 inline-block self-start rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2.5 py-0.5 text-xs font-bold text-[#8ab4ff]">
+                        {it.tag}
+                      </span>
+                      <h3 className="mb-1.5 text-[16.5px] font-bold text-[#f5f7fb]">{it.title}</h3>
+                      <p className="flex-1 text-[13px] leading-6 text-[#98a6be]">{it.summary}</p>
+                      <div
+                        className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <AnimatedLikeButton
+                          liked={isLiked}
+                          count={it.likesCount}
+                          onToggle={() => void handleLikeScience(it.id)}
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void toggleFavorite({
+                              id: it.id,
+                              type: "科学影像",
+                              title: it.title,
+                              subtitle: it.tag,
+                              img: it.src,
+                              isIcon: false,
+                              href: "/lab#gallery-section",
+                            })
+                          }
+                          className={`inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${
+                            isFav
+                              ? "border-[#f6c453]/40 bg-[#f6c453]/12 text-[#f6c453]"
+                              : "border-white/14 bg-white/[0.05] text-[#98a6be] hover:text-white"
+                          }`}
+                        >
+                          <Star className={`h-3 w-3 ${isFav ? "fill-[#f6c453]" : ""}`} />
+                          {isFav ? "已收藏" : "收藏"}
+                        </button>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+        )}
+      </section>
+
+      {/* 互动实验一：6 大天体星球重力（严格保留输入框初始为空） */}
+      <section id="gravity-section" className="uq-panel mb-6 p-6 sm:p-8">
+        <h2 className="mb-4 text-xl font-bold text-[#f5f7fb]">互动实验一：你在别的星球有多重、能跳多高</h2>
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <label htmlFor="labWeightInput" className="text-sm font-bold text-[#f5f7fb]">
+            输入你的体重（kg）
+          </label>
+          <input
+            id="labWeightInput"
+            type="number"
+            value={weightInput}
+            onChange={(e) => setWeightInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") runWeightCalc();
+            }}
+            placeholder="例如：60"
+            min={1}
+            max={300}
+            step={0.5}
+            className="w-[120px] rounded-xl border border-[#8ab4ff]/25 bg-[#090d14] px-3.5 py-2 text-sm text-[#f5f7fb] outline-none focus:border-[#8ab4ff]"
+          />
+          <button
+            type="button"
+            onClick={runWeightCalc}
+            className="cursor-pointer rounded-full bg-[#f5f7fb] px-5 py-2 text-sm font-bold text-[#070a0f] hover:bg-white active:scale-95"
+          >
+            开始换算
+          </button>
+        </div>
+        <p className="mb-4 text-[13px] text-[#8696b0]">
+          质量不会改变，变化的是引力。以地球原地起跳 0.50 m 为基准同步换算弹跳高度；重力加速度单位 m/s²。
+        </p>
+
+        {calcWeight === null ? (
+          <p className="text-[13px] text-[#8696b0]">{weightTip}</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {LAB_PLANETS.map((p) => {
+              const wVal = (calcWeight * p.g) / 9.8;
+              const jVal = 0.5 * (9.8 / p.g);
+              const pct = `${((p.g / maxG) * 100).toFixed(1)}%`;
+              return (
+                <div key={p.name} className="rounded-2xl border border-white/[0.09] bg-[#151c29] p-4">
+                  <span className="text-[13px] font-bold text-[#98a6be]">
+                    {p.name}（g = {p.g} m/s²）
+                  </span>
+                  <strong className="mt-1 block font-mono text-[22px] text-[#f5f7fb]">
+                    <MotionNumber value={wVal} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} suffix=" kg" />
+                  </strong>
+                  <div className="mt-0.5 font-mono text-xs text-[#2dd4bf]">
+                    起跳高度 ≈{" "}
+                    <MotionNumber value={jVal} format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} suffix=" m" />
+                  </div>
+                  <div className="my-2 h-1 w-full overflow-hidden rounded-full bg-[#212b3d]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#58a6ff] to-[#2dd4bf] transition-all duration-500"
+                      style={{ width: pct }}
+                    />
+                  </div>
+                  <small className="text-xs leading-5 text-[#98a6be]">{p.note}</small>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* 互动实验二：深空光速通信模拟器 */}
+      <section id="comms-section" className="uq-panel mb-6 p-6 sm:p-8">
+        <div className="mb-4">
+          <h2 className="text-xl font-bold text-[#f5f7fb]">互动实验二：深空光速通信延迟模拟器</h2>
+          <p className="text-[13px] text-[#98a6be]">使用原装 bezier-easing 驱动光束往返速度曲线，体验地球与不同天体之间的真实通信延迟</p>
+        </div>
+
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <SpringTabs
+            layoutId="comms-target-tabs"
+            options={COMMS_OPTIONS}
+            value={commsKey}
+            onChange={(key) => {
+              stopComms();
+              setCommsKey(key);
+              setCommsStatus(`TARGET LOCKED · ${COMMS_TARGETS[key].name}（点击发射脉冲信号）`);
+            }}
+          />
+          <button
+            type="button"
+            onClick={fireComms}
+            className="cursor-pointer rounded-full bg-[#f5f7fb] px-5 py-2 text-sm font-bold text-[#070a0f] hover:bg-white active:scale-95"
+          >
+            发射脉冲信号
+          </button>
+        </div>
+
+        <div className="rounded-[18px] border border-[#8ab4ff]/18 bg-[#090e17] p-5">
+          <svg viewBox="0 0 900 130" className="block h-auto w-full" role="img" aria-label="光速脉冲模拟图">
+            <defs>
+              <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#58a6ff" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#2dd4bf" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#8ab4ff" stopOpacity="0.35" />
+              </linearGradient>
+            </defs>
+            <path
+              ref={linkPathRef}
+              d="M 80 78 Q 450 22 820 78"
+              fill="none"
+              stroke="url(#linkGrad)"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
+            <circle ref={pulseGlowRef} cx="80" cy="78" r="12" fill="#2dd4bf" opacity="0" />
+            <circle ref={pulseDotRef} cx="80" cy="78" r="5.5" fill="#2dd4bf" opacity="0" />
+            <circle cx="80" cy="78" r="24" fill="#132b4f" stroke="#58a6ff" strokeWidth="2" />
+            <circle cx="74" cy="72" r="7" fill="#2dd4bf" opacity="0.45" />
+            <text x="80" y="118" fill="#d8e0ee" fontSize="13" textAnchor="middle">
+              地球深空站
+            </text>
+            <circle ref={targetPingRef} cx="820" cy="78" r="22" fill="none" stroke="#2dd4bf" strokeWidth="2" opacity="0" />
+            <circle cx="820" cy="78" r="22" fill="#2c3342" stroke={currentComms.color} strokeWidth="2" />
+            <text x="820" y="118" fill="#d8e0ee" fontSize="13" textAnchor="middle">
+              {currentComms.name}
+            </text>
+            <text x="450" y="114" fill="#2dd4bf" fontSize="12" fontFamily="Consolas, monospace" textAnchor="middle">
+              {commsStatus}
+            </text>
+          </svg>
+
+          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-white/[0.08] bg-[#151c29] p-3">
+              <span className="block text-xs text-[#8696b0]">当前目标</span>
+              <strong className="font-mono text-[15px] text-[#f5f7fb]">{currentComms.name}</strong>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#151c29] p-3">
+              <span className="block text-xs text-[#8696b0]">参考距离</span>
+              <strong className="font-mono text-[15px] text-[#f5f7fb]">{currentComms.dist}</strong>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#151c29] p-3">
+              <span className="block text-xs text-[#8696b0]">单程光时</span>
+              <strong className="font-mono text-[15px] text-[#8ab4ff]">{currentComms.oneWay}</strong>
+            </div>
+            <div className="rounded-xl border border-white/[0.08] bg-[#151c29] p-3">
+              <span className="block text-xs text-[#8696b0]">往返确认时间</span>
+              <strong className="font-mono text-[15px] text-[#2dd4bf]">{currentComms.roundTrip}</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 互动实验三：宇宙速度发射台 */}
+      <section id="velocity-section" className="uq-panel mb-6 p-6 sm:p-8">
+        <h2 className="mb-1.5 text-xl font-bold text-[#f5f7fb]">互动实验三：第一与第二宇宙速度发射台</h2>
+        <p className="mb-5 text-[13px] text-[#98a6be]">拖动发射速度滑块，观察卫星坠落、绕地圆轨、高能椭圆与地球逃逸轨道的变化</p>
+
+        <div className="grid items-center gap-5 lg:grid-cols-[1fr_1.15fr]">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <label htmlFor="velocitySlider" className="text-[13px] font-bold text-[#f5f7fb]">
+                发射速度
+              </label>
+              <input
+                id="velocitySlider"
+                type="range"
+                min={4.0}
+                max={13.5}
+                step={0.1}
+                value={velocity}
+                onChange={(e) => setVelocity(parseFloat(e.target.value))}
+                className="flex-1 cursor-pointer accent-[#2dd4bf]"
+              />
+              <span className="min-w-[116px] text-right font-mono text-[22px] font-bold text-[#2dd4bf]">
+                <MotionNumber
+                  value={velocity}
+                  format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+                  suffix=" km/s"
+                />
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                { v: 6.0, label: "6.0 坠落" },
+                { v: 7.9, label: "7.9 第一宇宙速度" },
+                { v: 9.8, label: "9.8 椭圆高轨" },
+                { v: 11.2, label: "11.2 第二宇宙速度" },
+              ].map((preset) => (
+                <button
+                  key={preset.v}
+                  type="button"
+                  onClick={() => setVelocity(preset.v)}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
+                    Math.abs(velocity - preset.v) < 0.05
+                      ? "border-[#f5f7fb] bg-[#f5f7fb] text-[#070a0f]"
+                      : "border-white/12 bg-white/[0.05] text-[#98a6be] hover:text-white"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="rounded-2xl border border-white/[0.09] bg-[#151c29] p-4">
+              <strong className="mb-1 block text-base text-[#f5f7fb]">{orbitTitle}</strong>
+              <p className="text-[13px] leading-6 text-[#98a6be]">{orbitDesc}</p>
+            </div>
+          </div>
+
+          <div className="rounded-[18px] border border-[#8ab4ff]/18 bg-[#080d16] p-3.5">
+            <svg viewBox="0 0 420 260" className="block h-auto w-full" role="img" aria-label="宇宙速度轨道图">
+              <circle cx="210" cy="130" r="108" fill="none" stroke="rgba(138,180,255,0.1)" strokeDasharray="4 6" />
+              <path ref={velocityPathRef} d={orbitD} fill="none" stroke={orbitStroke} strokeWidth="2.4" strokeLinecap="round" />
+              <circle ref={probeRef} cx="210" cy="78" r="4.5" fill="#f6c453" />
+              <circle cx="210" cy="130" r="38" fill="#132b4f" stroke="#58a6ff" strokeWidth="2" />
+              <circle cx="200" cy="118" r="10" fill="#2dd4bf" opacity="0.35" />
+              <text x="210" y="134" fill="#e6edf8" fontSize="12" textAnchor="middle">
+                地球
+              </text>
+              <circle cx="210" cy="78" r="4" fill="#f6c453" />
+              <text x="220" y="75" fill="#f6c453" fontSize="12" fontFamily="Consolas, monospace">
+                LAUNCH
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* 原版保留：GPT-6.3 Astra 与 Gemini Agent 视频演示 */}
+      <SpotlightCard className="mb-5 flex flex-col overflow-hidden rounded-[20px] border border-[#8ab4ff]/15 bg-[#0f1520] shadow-[0_10px_30px_rgba(0,0,0,0.34)] md:flex-row">
+        <div id="agent-section" className="min-h-[240px] w-full shrink-0 bg-[#090d14] md:w-[44%]">
+          <video
+            src="/assets/lab/GPT网球三维轨迹.mp4"
+            poster="/assets/lab/GPT网球三维轨迹封面.jpg"
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
+          <span className="mb-2.5 inline-block self-start rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2.5 py-0.5 text-xs font-bold text-[#8ab4ff]">
+            音视频多模态实测 · GPT-6.3 Astra
+          </span>
+          <h3 className="mb-2.5 text-xl font-bold text-[#f5f7fb]">GPT-6.3 Astra 重建网球三维运动轨迹</h3>
+          <p className="mb-3 text-sm leading-7 text-[#98a6be]">
+            仅凭发球者身后的单一机位网球对拉视频，<strong>GPT-6.3 Astra</strong> 结合视觉画面与击球声、弹地声，精确估算并重建球的三维运动轨迹，自动生成越网高度透视图与球落点俯视图。
+          </p>
+          <p className="text-sm leading-7 text-[#98a6be]">
+            <strong>应用场景：</strong>无需昂贵的鹰眼多机位阵列，单台普通手机即可完成体育训练复盘，也可用于物理抛体教学可视化、机器人空间感知与高速运动轨迹分析。
+          </p>
+        </div>
+      </SpotlightCard>
+
+      <SpotlightCard className="flex flex-col overflow-hidden rounded-[20px] border border-[#8ab4ff]/15 bg-[#0f1520] shadow-[0_10px_30px_rgba(0,0,0,0.34)] md:flex-row">
+        <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
+          <span className="mb-2.5 inline-block self-start rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2.5 py-0.5 text-xs font-bold text-[#8ab4ff]">
+            Google Gemini
+          </span>
+          <h3 className="mb-2.5 text-xl font-bold text-[#f5f7fb]">Gemini Agent：把复杂操作交给随身智能体</h3>
+          <p className="mb-3 text-sm leading-7 text-[#98a6be]">
+            在 <strong>Google Gemini</strong> 的官方演示中，AI 不再停留在“你问一句、我答一句”的聊天框里，而是能够理解自然语言目标、自主串联多个应用与步骤，在后台替用户完成繁琐流程。
+          </p>
+          <p className="text-sm leading-7 text-[#98a6be]">
+            <strong>核心价值：</strong>把多步检索、比对、整理与执行收拢成一次简单托付，让原本高门槛的软件工具隐身幕后、服务于日常生活。
+          </p>
+        </div>
+        <div className="min-h-[240px] w-full shrink-0 bg-[#090d14] md:w-[44%]">
+          <video
+            src="/assets/lab/Gemini智能体演示.mp4"
+            poster="/assets/lab/Gemini智能体封面.jpg"
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </SpotlightCard>
+
+      <BookmarkNav
+        title="科学展厅"
+        items={[
+          { href: "#orbit-section", label: "天宫实拍" },
+          { href: "#gallery-section", label: "宇宙与算力" },
+          { href: "#gravity-section", label: "星球重力" },
+          { href: "#comms-section", label: "光速通信" },
+          { href: "#velocity-section", label: "宇宙速度" },
+          { href: "#agent-section", label: "AI 实测演示" },
+        ]}
+        extraLinks={[
+          { href: "/", label: "探索大厅 →" },
+          { href: "/chronicle", label: "深空编年史 →" },
+          { href: "/models", label: "AI 选型台 →" },
+          { href: "#", label: "回到顶部 ↑" },
+        ]}
+      />
+    </main>
+  );
+}

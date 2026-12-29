@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xquadrant",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "xquadrant"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // 仅放置公开的非敏感环境变量；敏感密钥（SUPABASE_SERVICE_ROLE_KEY、ADMIN_PASSWORD、AI_API_KEY）
+  // 请通过 `npx.cmd wrangler secret put <KEY>` 或 Cloudflare 控制台加密环境变量配置。
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://hgrblrwsjnkdwbqzpont.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_dPIRMRnyJ-SwBt6ttlqfJw_6Xj4rw2E"
+  }
+}
