@@ -244,11 +244,8 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
 
       {/* 深空与航天精选（12 列 Bento Grid） */}
       <section id="space-section" className="uq-panel mb-6 p-6 sm:p-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#f5f7fb]">深空与航天精选</h2>
-            <p className="text-[13px] text-[#98a6be]">静态高清观测、洁净室 GIF 延时与 SVG 轨道模型三种形态并置展示</p>
-          </div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-bold text-[#f5f7fb]">深空与航天精选</h2>
           <Link
             href="/lab#gallery-section"
             className="rounded-full border border-[#8ab4ff]/25 bg-[#8ab4ff]/[0.05] px-4 py-1.5 text-[13px] font-bold text-[#d8e0ee] no-underline hover:bg-[#8ab4ff]/15"
@@ -341,10 +338,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
       {/* NASA 深空影像实时库（经 Next.js /api/nasa 服务端缓存代理） */}
       <section id="nasa-live-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#f5f7fb]">NASA 深空影像实时库</h2>
-            <p className="text-[13px] text-[#98a6be]">同步 NASA 公开深空影像档案，按主题探索并点击浏览高清天文实拍</p>
-          </div>
+          <h2 className="text-xl font-bold text-[#f5f7fb]">NASA 深空影像实时库</h2>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
               className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs ${
@@ -468,11 +462,8 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
 
       {/* 前沿人工智能代表 3×3 动态矩阵（保持第二排 DeepSeek / 讯飞星火 / 豆包） */}
       <section id="ai-section" className="uq-panel p-6 sm:p-8">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#f5f7fb]">前沿人工智能代表</h2>
-            <p className="text-[13px] text-[#98a6be]">精选国内外主流前沿大模型，支持按使用场景筛选、点赞与收藏</p>
-          </div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-bold text-[#f5f7fb]">前沿人工智能代表</h2>
           <Link
             href="/models"
             className="rounded-full border border-[#8ab4ff]/25 bg-[#8ab4ff]/[0.05] px-4 py-1.5 text-[13px] font-bold text-[#d8e0ee] no-underline hover:bg-[#8ab4ff]/15"

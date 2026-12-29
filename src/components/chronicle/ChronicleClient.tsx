@@ -82,10 +82,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
       {/* ISS 实时轨道雷达 */}
       <section id="radar-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#f5f7fb]">国际空间站（ISS）实时轨道雷达</h2>
-            <p className="text-[13px] text-[#98a6be]">每 5 秒自动更新国际空间站经纬度、轨道高度与飞行速度</p>
-          </div>
+          <h2 className="text-xl font-bold text-[#f5f7fb]">国际空间站（ISS）实时轨道雷达</h2>
           <div className="flex flex-wrap items-center gap-2.5">
             <span
               className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs ${
@@ -229,7 +226,6 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
       <section id="timeline-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">深空 × AI 双轨演进时间轴</h2>
-          <p className="text-[13px] text-[#98a6be]">按深空探索与人工智能两条主线，回顾改变人类认知边界的关键时刻</p>
         </div>
 
         <div className="mb-6">
@@ -286,8 +282,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
 
       {/* 当 AI 遇见深空 */}
       <section id="fusion-section" className="uq-panel p-6 sm:p-8">
-        <h2 className="mb-1 text-xl font-bold text-[#f5f7fb]">当 AI 遇见深空 · 四大前沿交叉专题</h2>
-        <p className="mb-5 text-[13px] text-[#98a6be]">人工智能正在成为天文学家与航天工程师不可或缺的「超级副驾」</p>
+        <h2 className="mb-5 text-xl font-bold text-[#f5f7fb]">当 AI 遇见深空 · 四大前沿交叉专题</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {FUSION_TOPICS.map((t) => (
             <SpotlightCard key={t.title} className="rounded-[20px] border border-white/[0.09] bg-[#151c29] p-5">

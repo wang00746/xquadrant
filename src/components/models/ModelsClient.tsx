@@ -236,7 +236,6 @@ export function ModelsClient({
         <section id="compare-section" className="uq-panel mb-6 p-6 sm:p-8">
           <div className="mb-4">
             <h2 className="text-xl font-bold text-[#f5f7fb]">双模型六维能力雷达对比器</h2>
-            <p className="text-[13px] text-[#98a6be]">注：分值为面向日常选型参考的相对定位示意（满分 100），非官方基准跑分</p>
           </div>
 
           <div className="mb-5 flex flex-wrap items-center gap-3.5">
@@ -379,12 +378,7 @@ export function ModelsClient({
       {/* 后端流式 AI 对比对话舱 */}
       <section id="chat-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#f5f7fb]">AI 在线体验与流式对比对话舱</h2>
-            <p className="text-[13px] text-[#98a6be]">
-              选择两个模型并排提问，直观对比回答风格与思路；也可按需接入你自己的模型 API
-            </p>
-          </div>
+          <h2 className="text-xl font-bold text-[#f5f7fb]">AI 在线体验与流式对比对话舱</h2>
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs ${
               chatMode === "demo"
@@ -545,8 +539,7 @@ export function ModelsClient({
 
       {/* 交互式场景选型向导（修复 match-badge 绝不换行） */}
       <section id="wizard-section" className="uq-panel mb-6 p-6 sm:p-8">
-        <h2 className="mb-1 text-xl font-bold text-[#f5f7fb]">交互式 AI 场景选型向导</h2>
-        <p className="mb-4 text-[13px] text-[#98a6be]">点选你最常见的 1 个或多个使用场景，为你实时匹配最合适的 Top 3 模型</p>
+        <h2 className="mb-4 text-xl font-bold text-[#f5f7fb]">交互式 AI 场景选型向导</h2>
 
         <div className="mb-5 flex flex-wrap gap-2.5">
           {WIZARD_SCENES.map((s) => {
@@ -606,8 +599,7 @@ export function ModelsClient({
 
       {/* 全景速查表 */}
       <section id="matrix-section" className="uq-panel p-6 sm:p-8">
-        <h2 className="mb-1 text-xl font-bold text-[#f5f7fb]">主流 AI 能力全景速查表</h2>
-        <p className="mb-4 text-[13px] text-[#98a6be]">汇总主流模型定位、核心擅长场景与社区关注热度</p>
+        <h2 className="mb-4 text-xl font-bold text-[#f5f7fb]">主流 AI 能力全景速查表</h2>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-[13.5px]">

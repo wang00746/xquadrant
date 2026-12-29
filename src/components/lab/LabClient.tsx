@@ -281,7 +281,6 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
       <section id="gallery-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">宇宙与前沿科技影像</h2>
-          <p className="text-[13px] text-[#98a6be]">精选航天器实拍、空间站实验与前沿算力影像，支持分类检索、点击查看大图与收藏</p>
         </div>
 
         <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -448,7 +447,6 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
       <section id="comms-section" className="uq-panel mb-6 p-6 sm:p-8">
         <div className="mb-4">
           <h2 className="text-xl font-bold text-[#f5f7fb]">互动实验二：深空光速通信延迟模拟器</h2>
-          <p className="text-[13px] text-[#98a6be]">无线电波以光速（299,792 km/s）传播，体验地球与不同天体之间的真实通信延迟</p>
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -528,8 +526,7 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
 
       {/* 互动实验三：宇宙速度发射台 */}
       <section id="velocity-section" className="uq-panel mb-6 p-6 sm:p-8">
-        <h2 className="mb-1.5 text-xl font-bold text-[#f5f7fb]">互动实验三：第一与第二宇宙速度发射台</h2>
-        <p className="mb-5 text-[13px] text-[#98a6be]">拖动发射速度滑块，观察卫星坠落、绕地圆轨、高能椭圆与地球逃逸轨道的变化</p>
+        <h2 className="mb-5 text-xl font-bold text-[#f5f7fb]">互动实验三：第一与第二宇宙速度发射台</h2>
 
         <div className="grid items-center gap-5 lg:grid-cols-[1fr_1.15fr]">
           <div className="flex flex-col gap-4">
