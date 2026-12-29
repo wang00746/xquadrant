@@ -236,7 +236,7 @@ export function ModelsClient({
         <section id="compare-section" className="uq-panel mb-6 p-6 sm:p-8">
           <div className="mb-4">
             <h2 className="text-xl font-bold text-[#f5f7fb]">双模型六维能力雷达对比器</h2>
-            <p className="text-[13px] text-[#98a6be]">注：分值为面向普通同学选型参考的相对定位示意（满分 100），非官方基准跑分</p>
+            <p className="text-[13px] text-[#98a6be]">注：分值为面向日常选型参考的相对定位示意（满分 100），非官方基准跑分</p>
           </div>
 
           <div className="mb-5 flex flex-wrap items-center gap-3.5">

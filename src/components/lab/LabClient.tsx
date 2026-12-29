@@ -619,14 +619,14 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
         </div>
         <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
           <span className="mb-2.5 inline-block self-start rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2.5 py-0.5 text-xs font-bold text-[#8ab4ff]">
-            音视频多模态实测 · GPT-6.3 Astra
+            音视频多模态演示 · OpenAI GPT-6.3 Astra
           </span>
           <h3 className="mb-2.5 text-xl font-bold text-[#f5f7fb]">GPT-6.3 Astra 重建网球三维运动轨迹</h3>
           <p className="mb-3 text-sm leading-7 text-[#98a6be]">
-            仅凭发球者身后的单一机位网球对拉视频，<strong>GPT-6.3 Astra</strong> 结合视觉画面与击球声、弹地声，精确估算并重建球的三维运动轨迹，自动生成越网高度透视图与球落点俯视图。
+            在 OpenAI 于 2026 年 12 月发布的官方演示中，针对一段发球者身后的单机位合成网球对拉视频，<strong>GPT-6.3 Astra</strong> 结合视觉画面与击球声、弹地声等声学时间锚点，推算并重建球的三维运动轨迹，同步渲染出越网高度透视图与落点俯视图。
           </p>
           <p className="text-sm leading-7 text-[#98a6be]">
-            <strong>应用场景：</strong>无需昂贵的鹰眼多机位阵列，单台普通手机即可完成体育训练复盘，也可用于物理抛体教学可视化、机器人空间感知与高速运动轨迹分析。
+            <strong>客观说明：</strong>演示呈现的三维路径与落点属于多模态推理估算与可视化重建，并非专业多机位物理测量鹰眼系统，其核心意义在于展示新一代模型同步理解「画面—声音—空间物理」的能力，未来有望辅助体育动作复盘、物理教学可视化与机器人空间感知。
           </p>
         </div>
       </SpotlightCard>
@@ -634,7 +634,7 @@ export function LabClient({ initialItems }: { initialItems: ScienceItem[] }) {
       <SpotlightCard className="flex flex-col overflow-hidden rounded-[20px] border border-[#8ab4ff]/15 bg-[#0f1520] shadow-[0_10px_30px_rgba(0,0,0,0.34)] md:flex-row">
         <div className="flex flex-1 flex-col justify-center p-6 sm:p-7">
           <span className="mb-2.5 inline-block self-start rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2.5 py-0.5 text-xs font-bold text-[#8ab4ff]">
-            Google Gemini
+            自主智能体演示 · Google Gemini Agent
           </span>
           <h3 className="mb-2.5 text-xl font-bold text-[#f5f7fb]">Gemini Agent：把复杂操作交给随身智能体</h3>
           <p className="mb-3 text-sm leading-7 text-[#98a6be]">

@@ -39,15 +39,15 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
   const router = useRouter();
   const { favorites, likedKeys, toggleFavorite, toggleLike, openLightbox } = useApp();
 
-  // 实时深空遥测
-  const [voyagerKm, setVoyagerKm] = useState(25080000000);
+  // 实时深空遥测（基准：2026-11-18 旅行者 1 号突破 1 光日 = 25,902,068,371 km）
+  const [voyagerKm, setVoyagerKm] = useState(25960000000);
   const [utcTime, setUtcTime] = useState({ h: 0, m: 0, s: 0 });
   useEffect(() => {
-    const epochRef = Date.UTC(2026, 0, 1, 0, 0, 0);
+    const epochRef = Date.UTC(2026, 10, 18, 0, 0, 0);
     const update = () => {
       const now = new Date();
       const secSince = Math.max(0, (now.getTime() - epochRef) / 1000);
-      setVoyagerKm(Math.floor(25080000000 + secSince * 16.99));
+      setVoyagerKm(Math.floor(25902068371 + secSince * 16.99));
       setUtcTime({ h: now.getUTCHours(), m: now.getUTCMinutes(), s: now.getUTCSeconds() });
     };
     update();
