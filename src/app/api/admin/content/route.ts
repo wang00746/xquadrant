@@ -73,12 +73,11 @@ async function handleUpsert(entity?: string, raw?: Record<string, unknown>) {
   }
 
   if (entity === "models") {
-    const scoresArr = Array.isArray(raw.scores) ? raw.scores : [85, 85, 85, 85, 85, 85];
     const model: AIModel = {
       id: String(raw.id || "").trim() || slugifyId("model"),
       name: String(raw.name || "").trim(),
       vendor: String(raw.vendor || "").trim(),
-      eco: String(raw.eco || "国内 · 商用"),
+      eco: String(raw.eco || "闭源 API"),
       category: (["research", "general", "coding"].includes(String(raw.category))
         ? raw.category
         : "general") as AIModel["category"],
@@ -86,6 +85,12 @@ async function handleUpsert(entity?: string, raw?: Record<string, unknown>) {
       icon: String(raw.icon || "/assets/home/DeepSeek图标.svg"),
       iconClass: String(raw.iconClass || ""),
       url: String(raw.url || "https://www.deepseek.com"),
+      flagshipSeries: String(raw.flagshipSeries || "—").trim(),
+      contextWindow: String(raw.contextWindow || "以官方为准").trim(),
+      modalities: String(raw.modalities || "文本").trim(),
+      capabilities: Array.isArray(raw.capabilities)
+        ? raw.capabilities.map((c) => String(c).trim()).filter(Boolean)
+        : [],
       description: String(raw.description || "").trim(),
       strength: String(raw.strength || "").trim(),
       tip: String(raw.tip || "").trim() || String(raw.description || "").trim(),
@@ -95,22 +100,6 @@ async function handleUpsert(entity?: string, raw?: Record<string, unknown>) {
             .split(/[，,]/)
             .map((t) => t.trim())
             .filter(Boolean),
-      scores: [
-        Number(scoresArr[0] ?? 85),
-        Number(scoresArr[1] ?? 85),
-        Number(scoresArr[2] ?? 85),
-        Number(scoresArr[3] ?? 85),
-        Number(scoresArr[4] ?? 85),
-        Number(scoresArr[5] ?? 85),
-      ],
-      sceneScores: (raw.sceneScores as Record<string, number>) || {
-        multimodal: Number(scoresArr[0] ?? 85),
-        reasoning: Number(scoresArr[1] ?? 85),
-        coding: Number(scoresArr[2] ?? 85),
-        voice: Number(scoresArr[3] ?? 85),
-        longdoc: Number(scoresArr[4] ?? 85),
-        opensource: Number(scoresArr[5] ?? 85),
-      },
       sortOrder: Number(raw.sortOrder ?? 99),
       likesCount: Number(raw.likesCount ?? 0),
     };

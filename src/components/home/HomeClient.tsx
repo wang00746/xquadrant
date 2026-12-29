@@ -468,7 +468,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
             href="/models"
             className="rounded-full border border-[#8ab4ff]/25 bg-[#8ab4ff]/[0.05] px-4 py-1.5 text-[13px] font-bold text-[#d8e0ee] no-underline hover:bg-[#8ab4ff]/15"
           >
-            六维能力雷达对比 →
+            真实规格对比 →
           </Link>
         </div>
 
@@ -567,7 +567,7 @@ export function HomeClient({ initialModels, storageMode }: { initialModels: AIMo
             href="/models"
             className="inline-flex items-center rounded-full bg-[#f5f7fb] px-6 py-2.5 text-sm font-bold text-[#070a0f] no-underline transition-colors hover:bg-white"
           >
-            进入 AI 选型台 · 六维雷达与在线对比 →
+            进入 AI 选型台 · 真实规格对比与对话 →
           </Link>
         </div>
       </section>

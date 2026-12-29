@@ -98,7 +98,7 @@ export function ChronicleClient({ initialEvents }: { initialEvents: ChronicleEve
                 ? "正在获取轨道数据…"
                 : issSource === "live" || issSource === "cache"
                   ? "LIVE · 实时遥测"
-                  : "轨道推演中"}
+                  : "轨道模型估算（暂未连上实时信号）"}
             </span>
             <button
               type="button"

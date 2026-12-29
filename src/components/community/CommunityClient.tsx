@@ -45,6 +45,8 @@ export function CommunityClient({
 
   const topModels = [...models].sort((a, b) => b.likesCount - a.likesCount).slice(0, 5);
   const topScience = [...science].sort((a, b) => b.likesCount - a.likesCount).slice(0, 5);
+  const hasModelLikes = topModels.some((m) => m.likesCount > 0);
+  const hasScienceLikes = topScience.some((s) => s.likesCount > 0);
   const visibleComments =
     filterChannel === "all" ? comments : comments.filter((c) => c.channel === filterChannel);
 
@@ -110,7 +112,10 @@ export function CommunityClient({
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-white/[0.08] bg-[#151c29] p-5">
-            <h3 className="mb-4 text-sm font-bold text-[#8ab4ff]">热门 AI 模型 Top 5</h3>
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[#8ab4ff]">热门 AI 模型 Top 5</h3>
+              {!hasModelLikes && <span className="text-xs text-[#8696b0]">尚无点赞，投出第一票</span>}
+            </div>
             <div className="flex flex-col gap-2.5">
               {topModels.map((m, idx) => (
                 <div
@@ -119,7 +124,11 @@ export function CommunityClient({
                 >
                   <span
                     className={`w-6 text-center font-mono text-sm font-bold ${
-                      idx === 0 ? "text-[#f6c453]" : idx === 1 ? "text-[#cbd5e1]" : "text-[#8696b0]"
+                      m.likesCount > 0 && idx === 0
+                        ? "text-[#f6c453]"
+                        : m.likesCount > 0 && idx === 1
+                          ? "text-[#cbd5e1]"
+                          : "text-[#677792]"
                     }`}
                   >
                     {idx + 1}
@@ -152,7 +161,10 @@ export function CommunityClient({
           </div>
 
           <div className="rounded-2xl border border-white/[0.08] bg-[#151c29] p-5">
-            <h3 className="mb-4 text-sm font-bold text-[#2dd4bf]">热门深空与科学影像 Top 5</h3>
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[#2dd4bf]">热门深空与科学影像 Top 5</h3>
+              {!hasScienceLikes && <span className="text-xs text-[#8696b0]">尚无点赞，投出第一票</span>}
+            </div>
             <div className="flex flex-col gap-2.5">
               {topScience.map((s, idx) => (
                 <div
@@ -161,7 +173,11 @@ export function CommunityClient({
                 >
                   <span
                     className={`w-6 text-center font-mono text-sm font-bold ${
-                      idx === 0 ? "text-[#f6c453]" : idx === 1 ? "text-[#cbd5e1]" : "text-[#8696b0]"
+                      s.likesCount > 0 && idx === 0
+                        ? "text-[#f6c453]"
+                        : s.likesCount > 0 && idx === 1
+                          ? "text-[#cbd5e1]"
+                          : "text-[#677792]"
                     }`}
                   >
                     {idx + 1}
@@ -249,37 +265,43 @@ export function CommunityClient({
         </div>
 
         <div className="flex flex-col gap-3">
-          <AnimatePresence initial={false}>
-            {visibleComments.map((c) => (
-              <motion.article
-                key={c.id}
-                layout
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-white/[0.08] bg-[#151c29] p-4"
-              >
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <strong className="text-sm text-[#f5f7fb]">{c.authorName}</strong>
-                    <span className="rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2 py-0.5 text-[11px] font-bold text-[#8ab4ff]">
-                      {CHANNEL_LABELS[c.channel]}
-                    </span>
+          {visibleComments.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-white/[0.12] bg-[#101621]/60 py-10 text-center text-sm text-[#8696b0]">
+              还没有留言，欢迎发第一条观测笔记。
+            </div>
+          ) : (
+            <AnimatePresence initial={false}>
+              {visibleComments.map((c) => (
+                <motion.article
+                  key={c.id}
+                  layout
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-2xl border border-white/[0.08] bg-[#151c29] p-4"
+                >
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <strong className="text-sm text-[#f5f7fb]">{c.authorName}</strong>
+                      <span className="rounded-full border border-[#58a6ff]/25 bg-[#58a6ff]/10 px-2 py-0.5 text-[11px] font-bold text-[#8ab4ff]">
+                        {CHANNEL_LABELS[c.channel]}
+                      </span>
+                    </div>
+                    <time className="font-mono text-xs text-[#8696b0]">
+                      {new Date(c.createdAt).toLocaleString("zh-CN", {
+                        month: "2-digit",
+                        day: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </time>
                   </div>
-                  <time className="font-mono text-xs text-[#8696b0]">
-                    {new Date(c.createdAt).toLocaleString("zh-CN", {
-                      month: "2-digit",
-                      day: "2-digit",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </time>
-                </div>
-                <p className="whitespace-pre-wrap text-[14px] leading-7 text-[#d8e0ee]">{c.content}</p>
-              </motion.article>
-            ))}
-          </AnimatePresence>
+                  <p className="whitespace-pre-wrap text-[14px] leading-7 text-[#d8e0ee]">{c.content}</p>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          )}
         </div>
       </section>
 

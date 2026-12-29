@@ -108,30 +108,27 @@ function markSupabaseHealthy(): void {
 }
 
 function mapDbModelRow(row: Record<string, unknown>): AIModel {
-  const scoresRaw = Array.isArray(row.scores) ? row.scores : [85, 85, 85, 85, 85, 85];
+  const id = String(row.id);
+  const fallback = INITIAL_AI_MODELS.find((m) => m.id === id);
+  const capsRaw = Array.isArray(row.capabilities) ? row.capabilities.map(String) : [];
   return {
-    id: String(row.id),
+    id,
     name: String(row.name),
     vendor: String(row.vendor),
-    eco: String(row.eco || "国内 · 商用"),
+    eco: String(row.eco || fallback?.eco || "闭源 API"),
     category: (row.category as AIModel["category"]) || "general",
     themeKey: String(row.theme_key || "deepseek"),
     icon: String(row.icon || "/assets/home/DeepSeek图标.svg"),
     iconClass: String(row.icon_class || ""),
-    url: String(row.url || "#"),
+    url: String(row.url || fallback?.url || "#"),
+    flagshipSeries: String(row.flagship_series || fallback?.flagshipSeries || "—"),
+    contextWindow: String(row.context_window || fallback?.contextWindow || "以官方为准"),
+    modalities: String(row.modalities || fallback?.modalities || "文本"),
+    capabilities: capsRaw.length > 0 ? capsRaw : fallback?.capabilities || [],
     description: String(row.description || ""),
     strength: String(row.strength || ""),
     tip: String(row.tip || ""),
     tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
-    scores: [
-      Number(scoresRaw[0] ?? 85),
-      Number(scoresRaw[1] ?? 85),
-      Number(scoresRaw[2] ?? 85),
-      Number(scoresRaw[3] ?? 85),
-      Number(scoresRaw[4] ?? 85),
-      Number(scoresRaw[5] ?? 85),
-    ],
-    sceneScores: (row.scene_scores as Record<string, number>) || {},
     sortOrder: Number(row.sort_order ?? 100),
     likesCount: Number(row.likes_count ?? 0),
   };
@@ -568,12 +565,14 @@ export async function upsertAiModel(model: AIModel): Promise<AIModel> {
         icon: model.icon,
         icon_class: model.iconClass,
         url: model.url,
+        flagship_series: model.flagshipSeries,
+        context_window: model.contextWindow,
+        modalities: model.modalities,
+        capabilities: model.capabilities,
         description: model.description,
         strength: model.strength,
         tip: model.tip,
         tags: model.tags,
-        scores: model.scores,
-        scene_scores: model.sceneScores,
         sort_order: model.sortOrder,
         likes_count: model.likesCount,
         updated_at: new Date().toISOString(),
