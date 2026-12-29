@@ -116,6 +116,34 @@ create policy "public_read_chronicle_events" on public.chronicle_events for sele
 drop policy if exists "public_read_comments" on public.community_comments;
 create policy "public_read_comments" on public.community_comments for select using (true);
 
+-- 最小权限授权：公网仅可读公共内容表；服务端 service_role 拥有 6 张业务表的完整读写权限
+grant usage on schema public to anon, authenticated, service_role;
+
+revoke all on table
+  public.ai_models,
+  public.science_items,
+  public.chronicle_events,
+  public.user_favorites,
+  public.community_likes,
+  public.community_comments
+from anon, authenticated, service_role;
+
+grant select on table
+  public.ai_models,
+  public.science_items,
+  public.chronicle_events,
+  public.community_comments
+to anon, authenticated;
+
+grant select, insert, update, delete on table
+  public.ai_models,
+  public.science_items,
+  public.chronicle_events,
+  public.user_favorites,
+  public.community_likes,
+  public.community_comments
+to service_role;
+
 -- 初始种子数据（可重复执行，冲突跳过）
 insert into public.ai_models (id, name, vendor, eco, category, theme_key, icon, icon_class, url, description, strength, tip, tags, scores, scene_scores, sort_order, likes_count)
 values
